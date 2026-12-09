@@ -18,8 +18,16 @@
 const lienzo = document.querySelector('.fondo-fisica');
 const pincel = lienzo.getContext('2d'); // el "pincel" con el que dibujamos en 2D
 
-// Colores de la paleta (los mismos que en el CSS), en formato r, g, b
-const AZUL = '20, 33, 61';      // #14213d
+// Colores (en formato r, g, b)
+// En modo nocturno las líneas y planetas van en un tono claro
+// (azul oscuro sobre fondo oscuro no se vería). matchMedia nos dice
+// si el dispositivo está en modo oscuro, y se actualiza solo.
+const modoNocturno = window.matchMedia('(prefers-color-scheme: dark)');
+const AZUL_CLARO = '20, 33, 61';     // #14213d, para fondo claro
+const AZUL_NOCHE = '190, 200, 225';  // celeste grisáceo, para fondo oscuro
+function colorLineas() {
+  return modoNocturno.matches ? AZUL_NOCHE : AZUL_CLARO;
+}
 const NARANJA = '252, 163, 17'; // #fca311
 
 // Período (segundos por vuelta) del planeta más cercano.
@@ -150,7 +158,7 @@ function dibujarOrbita(planeta) {
   pincel.ellipse(estrella.x + corrimiento.x, estrella.y + corrimiento.y, a, b, giro, 0, Math.PI * 2);
   pincel.setLineDash([5, 7]);  // línea punteada
   pincel.lineWidth = 1.2;
-  pincel.strokeStyle = `rgba(${AZUL}, 0.14)`;
+  pincel.strokeStyle = `rgba(${colorLineas()}, 0.14)`;
   pincel.stroke();
   pincel.setLineDash([]);
 }
@@ -203,7 +211,7 @@ function dibujarPlaneta(planeta, estado) {
   }
   pincel.beginPath();
   pincel.arc(estado.x, estado.y, planeta.radio, 0, Math.PI * 2);
-  pincel.fillStyle = planeta.naranja ? `rgba(${NARANJA}, 0.9)` : `rgba(${AZUL}, 0.45)`;
+  pincel.fillStyle = planeta.naranja ? `rgba(${NARANJA}, 0.9)` : `rgba(${colorLineas()}, 0.45)`;
   pincel.fill();
 }
 
@@ -271,3 +279,7 @@ if (!reducirMovimiento) {
     }
   }).observe(lienzo);
 }
+
+// Si el usuario cambia entre modo claro y oscuro con la página abierta,
+// redibujamos (importa sobre todo si la animación está quieta)
+modoNocturno.addEventListener('change', dibujarTodo);

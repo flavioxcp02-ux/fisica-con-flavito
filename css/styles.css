@@ -4,6 +4,7 @@
 
    Índice:
    1. Variables (el "sistema de diseño")
+   1b. Modo nocturno
    2. Base (reglas generales)
    3. Tipografía
    4. Botones
@@ -45,6 +46,14 @@
   --color-texto:       color-mix(in srgb, var(--negro) 85%, var(--blanco));
   --color-texto-suave: color-mix(in srgb, var(--azul) 75%, var(--blanco));
   --color-acento:      var(--naranja);
+  --color-superficie:  var(--blanco);   /* fondo de tarjetas y campos */
+  --color-texto-fuerte: var(--negro);
+  --color-borde-campo: color-mix(in srgb, var(--gris) 70%, var(--azul));
+  --color-encabezado:  rgb(255 255 255 / 0.92);
+  --color-bloque:      var(--azul);     /* bloque de contacto */
+  /* "Invertido": fondo oscuro con letra clara (y al revés en modo nocturno) */
+  --color-invertido-fondo: var(--azul);
+  --color-invertido-texto: var(--blanco);
 
   /* Tipografías (si Google Fonts no carga, se usan las siguientes de la lista) */
   --fuente-titulos: 'Fraunces', Georgia, serif;
@@ -55,6 +64,41 @@
   --radio:        12px;
   --sombra:       0 1px 2px rgb(20 33 61 / 0.04), 0 8px 24px rgb(20 33 61 / 0.06);
   --transicion:   0.2s ease;
+}
+
+
+/* ----------------------------------------------------------
+   1b. MODO NOCTURNO
+   prefers-color-scheme: dark → el celular o la compu están en
+   modo oscuro. Solo cambiamos los VALORES de las variables de
+   "rol" (fondo, texto, títulos...) y toda la página se adapta.
+
+   Paleta "Observatorio": azul tinta muy oscuro, textos claros
+   levemente azulados y el mismo naranja de acento, que sobre
+   fondo oscuro brilla como una estrella.
+   ---------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fondo:        #0b1120;  /* azul tinta, casi negro */
+    --color-fondo-suave:  #131c31;
+    --color-superficie:   #161f36;  /* tarjetas, un poco más claras que el fondo */
+    --color-borde:        #26324f;
+    --color-borde-campo:  #3a4766;
+    --color-titulos:      #f1f3f8;  /* casi blanco */
+    --color-texto:        #c9cfdc;
+    --color-texto-suave:  #94a0b8;
+    --color-texto-fuerte: #ffffff;
+    --color-encabezado:   rgb(11 17 32 / 0.88);
+    --color-bloque:       #14213d;  /* tu azul de siempre, como bloque destacado */
+    --color-invertido-fondo: #f1f3f8;
+    --color-invertido-texto: #0b1120;
+    --sombra: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+  }
+
+  /* El bloque de contacto: un borde sutil para separarlo del fondo */
+  #contacto {
+    border: 1px solid var(--color-borde);
+  }
 }
 
 
@@ -109,7 +153,7 @@ img {
 
 /* Enlaces dentro del texto */
 a {
-  color: var(--azul);
+  color: var(--color-titulos);
   text-decoration-color: var(--naranja);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
@@ -117,7 +161,7 @@ a {
 
 /* Contorno visible al navegar con el teclado (Tab): clave para accesibilidad */
 :focus-visible {
-  outline: 3px solid var(--azul);
+  outline: 3px solid var(--color-titulos);
   outline-offset: 3px;
 }
 
@@ -169,7 +213,7 @@ p {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--azul);
+  color: var(--color-titulos);
   background-color: var(--color-fondo-suave);
   border: 1px solid var(--color-borde);
   border-radius: 999px;  /* número enorme = bordes totalmente redondeados */
@@ -204,12 +248,12 @@ p {
   width: fit-content;  /* que mida lo que su contenido, no todo el ancho */
   align-items: center;
   gap: 0.6rem;
-  background-color: color-mix(in srgb, var(--naranja) 15%, var(--blanco));
-  border: 1px solid color-mix(in srgb, var(--naranja) 45%, var(--blanco));
+  background-color: color-mix(in srgb, var(--naranja) 15%, var(--color-fondo));
+  border: 1px solid color-mix(in srgb, var(--naranja) 45%, var(--color-fondo));
   border-radius: 12px;
   padding: 0.6rem 1rem;
   margin-bottom: 1.5rem;
-  color: var(--azul);
+  color: var(--color-titulos);
 }
 
 .destacado-gratis svg {
@@ -217,7 +261,7 @@ p {
   width: 1.4rem;
   height: 1.4rem;
   fill: none;
-  stroke: var(--azul);
+  stroke: var(--color-titulos);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -265,13 +309,13 @@ p {
 
 .boton-secundario {
   background-color: transparent;
-  color: var(--azul);
-  border-color: var(--azul);
+  color: var(--color-titulos);
+  border-color: var(--color-titulos);
 }
 
 .boton-secundario:hover {
-  background-color: var(--azul);
-  color: var(--blanco);
+  background-color: var(--color-invertido-fondo);
+  color: var(--color-invertido-texto);
 }
 
 
@@ -297,7 +341,7 @@ header {
      pasa por detrás), pero su contenido queda alineado con las secciones:
      max() elige el mayor entre 1.5rem y el espacio sobrante a cada lado. */
   padding: 0.9rem max(1.5rem, (100% - var(--ancho-maximo)) / 2 + 1.5rem);
-  background-color: rgb(255 255 255 / 0.92);
+  background-color: var(--color-encabezado);
   backdrop-filter: blur(8px);  /* desenfoca lo que pasa por detrás */
   border-bottom: 1px solid var(--color-borde);
 }
@@ -306,12 +350,12 @@ header {
   font-family: var(--fuente-titulos);
   font-size: 1.35rem;
   font-weight: 600;
-  color: var(--azul);
+  color: var(--color-titulos);
   text-decoration: none;
 }
 
 .logo span {
-  color: var(--negro);
+  color: var(--color-texto-fuerte);
   border-bottom: 3px solid var(--naranja);
 }
 
@@ -333,7 +377,7 @@ header {
 .menu-boton span {
   display: block;
   height: 2px;
-  background-color: var(--azul);
+  background-color: var(--color-titulos);
   border-radius: 2px;
   transition: transform var(--transicion), opacity var(--transicion);
 }
@@ -385,7 +429,7 @@ nav a {
 }
 
 nav a:hover {
-  color: var(--azul);
+  color: var(--color-titulos);
 }
 
 /* --- Menú (versión pantalla ancha) --- */
@@ -441,7 +485,7 @@ main section + section {
    7. TARJETAS, LISTAS Y PREGUNTAS
    ---------------------------------------------------------- */
 article {
-  background-color: var(--blanco);
+  background-color: var(--color-superficie);
   border: 1px solid var(--color-borde);
   border-top: 3px solid var(--naranja);
   border-radius: var(--radio);
@@ -473,7 +517,7 @@ details {
 
 summary {
   font-weight: 600;
-  color: var(--azul);
+  color: var(--color-titulos);
   cursor: pointer;
 }
 
@@ -497,7 +541,7 @@ details p {
 
 .resenas-resumen {
   font-weight: 600;
-  color: var(--azul);
+  color: var(--color-titulos);
 }
 
 /* Las estrellas de cada reseña */
@@ -511,7 +555,7 @@ blockquote {
   font-family: var(--fuente-titulos);
   font-size: 1.15rem;
   font-style: italic;
-  color: var(--azul);
+  color: var(--color-titulos);
   margin: 0.75rem 0;
 }
 
@@ -527,7 +571,7 @@ label {
   display: block;
   font-weight: 600;
   font-size: 0.95rem;
-  color: var(--azul);
+  color: var(--color-titulos);
   margin-bottom: 0.4rem;
 }
 
@@ -538,8 +582,8 @@ textarea {
   width: 100%;
   font: inherit;  /* que use la misma tipografía que el resto */
   color: var(--color-texto);
-  background-color: var(--blanco);
-  border: 1px solid color-mix(in srgb, var(--gris) 70%, var(--azul));
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde-campo);
   border-radius: 8px;
   padding: 0.7rem 0.9rem;
   margin-bottom: 1.25rem;
@@ -551,14 +595,14 @@ input[type="text"]:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--azul);
+  border-color: var(--color-titulos);
   box-shadow: 0 0 0 4px rgb(252 163 17 / 0.3);
 }
 
 fieldset {
-  border: 1px solid color-mix(in srgb, var(--gris) 70%, var(--azul));
+  border: 1px solid var(--color-borde-campo);
   border-radius: 8px;
-  background-color: var(--blanco);
+  background-color: var(--color-superficie);
   padding: 0.75rem 1rem;
   margin: 0 0 1.25rem;
 }
@@ -566,7 +610,7 @@ fieldset {
 legend {
   font-weight: 600;
   font-size: 0.95rem;
-  color: var(--azul);
+  color: var(--color-titulos);
   padding: 0 0.4rem;
 }
 
@@ -582,7 +626,7 @@ fieldset label {
 
 /* accent-color pinta los controles nativos (radio, checkbox) */
 input[type="radio"] {
-  accent-color: var(--azul);
+  accent-color: var(--color-titulos);
 }
 
 
@@ -592,7 +636,7 @@ input[type="radio"] {
 
 /* Bloque de contacto: azul oscuro para que destaque como "cierre" */
 #contacto {
-  background-color: var(--azul);
+  background-color: var(--color-bloque);
   color: var(--blanco);
   text-align: center;
   border-radius: 20px;
@@ -688,7 +732,7 @@ footer p {
   content: '';
   position: absolute;
   inset: 1rem -1rem -1rem 1rem;
-  border: 2px solid var(--azul);
+  border: 2px solid var(--color-titulos);
   border-radius: 20px;
   z-index: -1;
 }
@@ -705,7 +749,7 @@ footer p {
   font-family: var(--fuente-titulos);
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--azul);
+  color: var(--color-titulos);
   margin-bottom: 0.15rem;
 }
 
@@ -779,8 +823,8 @@ footer p {
   place-items: center;  /* centra el tilde dentro del círculo */
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--azul);
-  background-color: color-mix(in srgb, var(--naranja) 30%, var(--blanco));
+  color: var(--color-titulos);
+  background-color: color-mix(in srgb, var(--naranja) 30%, var(--color-fondo));
   border-radius: 50%;
 }
 
@@ -811,7 +855,7 @@ footer p {
   height: 3rem;
   margin-bottom: 1rem;
   border-radius: 12px;
-  background-color: color-mix(in srgb, var(--naranja) 18%, var(--blanco));
+  background-color: color-mix(in srgb, var(--naranja) 18%, var(--color-fondo));
 }
 
 /* Un SVG se puede pintar con CSS: stroke = color de la línea */
@@ -819,7 +863,7 @@ footer p {
   width: 55%;
   height: 55%;
   fill: none;
-  stroke: var(--azul);
+  stroke: var(--color-titulos);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -858,7 +902,7 @@ footer p {
   grid-row: 1;
   align-self: start;  /* que cada foto mida lo suyo y no se estire */
   margin: 0;
-  background-color: var(--blanco);
+  background-color: var(--color-superficie);
   padding: 0.6rem 0.6rem 2.2rem;  /* abajo más ancho, como una polaroid */
   border-radius: 4px;
   box-shadow: 0 12px 32px rgb(20 33 61 / 0.16);
@@ -920,7 +964,7 @@ footer p {
   font-family: var(--fuente-titulos);
   font-size: 2rem;
   font-weight: 600;
-  color: var(--azul);
+  color: var(--color-titulos);
   line-height: 1;
   margin-bottom: 0.5rem;
 }
@@ -1126,7 +1170,7 @@ footer p {
 
 /* El pack recomendado: borde azul y etiqueta arriba */
 .pack-destacado {
-  border: 2px solid var(--azul);
+  border: 2px solid var(--color-titulos);
   border-top: 5px solid var(--naranja);
 }
 
@@ -1134,8 +1178,8 @@ footer p {
   position: absolute;
   top: -0.85rem;
   right: 1.25rem;
-  background-color: var(--azul);
-  color: var(--blanco);
+  background-color: var(--color-invertido-fondo);
+  color: var(--color-invertido-texto);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -1168,7 +1212,7 @@ footer p {
   margin-top: 3.5rem;
   padding: 1.5rem;
   background-color: var(--color-fondo-suave);
-  border-left: 4px solid var(--azul);
+  border-left: 4px solid var(--color-titulos);
   border-radius: 0 var(--radio) var(--radio) 0;
   max-width: 760px;
 }
@@ -1224,8 +1268,8 @@ footer p {
   left: 1rem;
   top: -4rem;
   z-index: 100;
-  background-color: var(--azul);
-  color: var(--blanco);
+  background-color: var(--color-invertido-fondo);
+  color: var(--color-invertido-texto);
   font-weight: 600;
   padding: 0.75rem 1.25rem;
   border-radius: 10px;
@@ -1246,12 +1290,12 @@ footer p + p {
   font-family: var(--fuente-titulos);
   font-size: 1.2rem;
   font-weight: 600;
-  color: var(--azul);
+  color: var(--color-titulos);
   margin-bottom: 0.5rem;
 }
 
 .footer-marca span {
-  color: var(--negro);
+  color: var(--color-texto-fuerte);
   border-bottom: 2px solid var(--naranja);
 }
 
