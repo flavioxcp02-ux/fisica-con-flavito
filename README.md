@@ -13,12 +13,16 @@
 Página de una sola sección (*one-page*) para presentar mis clases de física y que
 los alumnos (o sus madres y padres) puedan consultarme fácilmente por WhatsApp.
 
-Está hecha con **HTML, CSS y JavaScript puro**, sin frameworks ni herramientas
-de compilación, como proyecto para aprender desarrollo web.
+Tuve dos objetivos:
+
+1. **Potenciar mis clases particulares**: tener una presencia online profesional
+   que genere confianza y me ayude a conseguir alumnos.
+2. **Aprender a trabajar con inteligencia artificial**, una habilidad cada vez
+   más requerida, aplicándola a un proyecto real y propio.
 
 ## Cómo lo hice
 
-Desarrollé este sitio **con asistencia de IA, usando
+Desarrollé el sitio **con asistencia de IA, usando
 [Claude Code](https://claude.com/claude-code)**, trabajando por etapas:
 estructura, diseño, maquetación, versión para celular, interactividad,
 animación, SEO y publicación.
@@ -26,13 +30,13 @@ animación, SEO y publicación.
 **Mi rol en el proyecto:**
 
 - Definí los objetivos, el contenido, la identidad visual (paleta, tono) y las
-  funcionalidades, y tomé las decisiones de diseño en cada etapa.
+  funcionalidades, y dirigí a la IA con instrucciones concretas en cada etapa.
+- Tomé las decisiones de diseño y de negocio: qué mostrar en la portada, la
+  primera clase gratis, los packs de clases, la sección de reseñas, el fondo
+  animado de órbitas.
 - Revisé y probé cada cambio en el navegador (computadora y celular) antes de
-  aprobarlo.
+  aprobarlo, y pedí correcciones cuando algo no me convencía.
 - Publiqué el sitio con Git y GitHub Pages, y lo mantengo.
-- Usé el proyecto para **aprender**: el código está comentado en español,
-  explicando cada concepto (Grid, Flexbox, eventos del DOM, `fetch`, Canvas,
-  `IntersectionObserver`, accesibilidad, SEO, etc.).
 
 ## Funcionalidades
 
