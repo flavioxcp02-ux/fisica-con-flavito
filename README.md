@@ -9,7 +9,8 @@ Página web para promocionar clases particulares de física.
 ```
 index.html        → contenido de la página
 css/styles.css    → estilos
-js/main.js        → interactividad (reseñas, formulario)
+js/main.js        → interactividad (reseñas, formulario, menú, animaciones)
+js/fisica.js      → fondo animado de la portada (órbitas de Kepler)
 data/resenas.json → reseñas publicadas
 assets/img/       → imágenes (foto, logo)
 assets/icons/     → íconos SVG
@@ -53,7 +54,7 @@ y abrir http://localhost:8000
 - [x] 3. Maquetación
 - [x] 4. Celular primero (responsive)
 - [x] 5. Interactividad
-- [ ] 6. Toque de física (animación)
+- [x] 6. Toque de física (animación)
 - [ ] 7. Contacto (WhatsApp / formulario)
 - [ ] 8. Pulido (SEO, accesibilidad)
 - [ ] 9. Publicación

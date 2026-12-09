@@ -67,6 +67,10 @@
     <!-- La portada tiene DOS columnas: el texto (div) y la foto (figure).
          El CSS se encarga de ponerlas lado a lado. -->
     <section id="inicio">
+      <!-- Lienzo para el fondo animado (órbitas), dibujado por js/fisica.js.
+           aria-hidden: es decoración, los lectores de pantalla lo ignoran. -->
+      <canvas class="fondo-fisica" aria-hidden="true"></canvas>
+
       <div class="portada-texto">
         <p class="etiqueta">Clases particulares online · Secundaria y CBC</p>
 
@@ -318,23 +322,11 @@
           <ul class="lista-check">
             <li>Acompañamiento durante toda la cursada</li>
             <li>Vamos al ritmo de lo que ves en clase</li>
-            <li>Mejor precio por clase</li>
+            <li>Precio con descuento</li>
             <li>PDF resuelto de cada clase</li>
           </ul>
           <a href="https://wa.me/5491176320746?text=Hola%20Flavito%2C%20quiero%20consultar%20por%20el%20pack%20mensual%20de%204%20clases%20de%20f%C3%ADsica."
              class="boton boton-principal" target="_blank" rel="noopener">Consultar</a>
-        </article>
-
-        <article class="pack">
-          <h3>Pack examen</h3>
-          <p class="pack-detalle">3 clases antes de tu parcial o final</p>
-          <ul class="lista-check">
-            <li>Repaso intensivo de los temas que entran</li>
-            <li>Resolvemos exámenes anteriores</li>
-            <li>PDF resuelto de cada clase</li>
-          </ul>
-          <a href="https://wa.me/5491176320746?text=Hola%20Flavito%2C%20quiero%20consultar%20por%20el%20pack%20examen%20de%20f%C3%ADsica."
-             class="boton boton-secundario" target="_blank" rel="noopener">Consultar</a>
         </article>
       </div>
 
@@ -506,6 +498,7 @@
   </a>
 
   <script src="js/main.js"></script>
+  <script src="js/fisica.js"></script>
 </body>
 
 </html>
