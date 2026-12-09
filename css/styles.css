@@ -1,0 +1,19 @@
+/* ==========================================================
+   styles.css — Estilos de la página
+   Por ahora es solo una prueba para verificar que el
+   archivo está bien conectado. En la etapa 2 lo armamos
+   en serio.
+   ========================================================== */
+
+/* "body" = toda la página */
+body {
+  font-family: system-ui, sans-serif; /* la tipografía del sistema */
+  background-color: #0f172a;          /* azul noche */
+  color: #e2e8f0;                     /* texto gris clarito */
+  padding: 2rem;                      /* espacio interno en los bordes */
+}
+
+/* "h1" = el título principal */
+h1 {
+  color: orange;                     /* celeste */
+}
