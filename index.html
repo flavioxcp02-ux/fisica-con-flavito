@@ -38,6 +38,7 @@
         <li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="#niveles">Qué enseño</a></li>
         <li><a href="#clases">Cómo son las clases</a></li>
+        <li><a href="#material">Material</a></li>
         <li><a href="#resenas">Reseñas</a></li>
         <li><a href="#preguntas">Preguntas</a></li>
         <li><a href="#contacto">Contacto</a></li>
@@ -52,28 +53,60 @@
          1. PORTADA (hero): lo primero que se ve. Tiene que
          decir en 5 segundos qué ofrecés y qué hacer.
          ===================================================== -->
+    <!-- La portada tiene DOS columnas: el texto (div) y la foto (figure).
+         El CSS se encarga de ponerlas lado a lado. -->
     <section id="inicio">
-      <p class="etiqueta">Clases particulares online · Secundaria y CBC</p>
+      <div class="portada-texto">
+        <p class="etiqueta">Clases particulares online · Secundaria y CBC</p>
 
-      <!-- Hay un solo <h1> por página: es el título más importante -->
-      <!-- El <span class="resaltado"> nos deja darle estilo solo a esas palabras -->
-      <h1>Aprobá física <span class="resaltado">sin complicarte.</span></h1>
+        <!-- Hay un solo <h1> por página: es el título más importante -->
+        <!-- El <span class="resaltado"> nos deja darle estilo solo a esas palabras -->
+        <h1>Aprobá física <span class="resaltado">sin complicarte.</span></h1>
 
-      <p class="bajada">
-        Clases online de 1 hora, simples y paso a paso, con tus propios ejercicios.
-        Al terminar, te llevás el PDF con todo lo que resolvimos para repasar antes
-        de la prueba, el parcial o el final.
-      </p>
+        <p class="bajada">
+          Clases online de 1 hora, simples y paso a paso, con tus propios ejercicios.
+          Al terminar, te llevás el PDF con todo lo que resolvimos para repasar antes
+          de la prueba, el parcial o el final.
+        </p>
 
-      <!-- Enlace a WhatsApp con un mensaje ya escrito.
-           Formato: https://wa.me/<código país><número>?text=<mensaje>
-           54 = Argentina, 9 = celular, 11 = área, y luego el número.
-           target="_blank" lo abre en otra pestaña. -->
-      <a href="https://wa.me/5491176320746?text=Hola%20Flavito%2C%20quiero%20consultar%20por%20clases%20de%20f%C3%ADsica."
-         class="boton boton-principal" target="_blank" rel="noopener">
-        Consultá por WhatsApp
-      </a>
-      <a href="#niveles" class="boton boton-secundario">Ver qué enseño</a>
+        <!-- Enlace a WhatsApp con un mensaje ya escrito.
+             Formato: https://wa.me/<código país><número>?text=<mensaje>
+             54 = Argentina, 9 = celular, 11 = área, y luego el número.
+             target="_blank" lo abre en otra pestaña. -->
+        <a href="https://wa.me/5491176320746?text=Hola%20Flavito%2C%20quiero%20consultar%20por%20clases%20de%20f%C3%ADsica."
+           class="boton boton-principal" target="_blank" rel="noopener">
+          Consultá por WhatsApp
+        </a>
+        <a href="#niveles" class="boton boton-secundario">Ver qué enseño</a>
+      </div>
+
+      <!-- Columna derecha: tu foto + una hoja de examen resuelto superpuesta.
+           .portada-visual es la "caja" que las contiene a las dos. -->
+      <div class="portada-visual">
+
+        <!-- <figure> = una imagen con su texto asociado (<figcaption>).
+             width y height le avisan al navegador la proporción de la foto
+             ANTES de descargarla, así la página no "salta" al cargar. -->
+        <figure class="portada-foto">
+          <div class="foto-marco">
+            <img src="assets/img/foto.jpg" width="756" height="1344"
+                 alt="Flavio Castillo, profesor particular de física y estudiante de Informática">
+
+            <!-- La hoja resuelta: al tocarla, baja a la sección "Material" -->
+            <a href="#material" class="portada-examen">
+              <span class="examen-etiqueta">PDF resuelto</span>
+              <img src="assets/img/resolucion-ejemplo.svg" width="600" height="800"
+                   alt="Ejemplo de examen de física resuelto paso a paso">
+            </a>
+          </div>
+
+          <figcaption class="foto-nombre">
+            <strong>Flavio Castillo</strong>
+            <span>Profesor de física</span>
+            <span>Estudiante de Informática</span>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
 
@@ -82,23 +115,33 @@
          sos la persona indicada.
          ===================================================== -->
     <section id="sobre-mi">
-      <h2>Sobre mí</h2>
+      <!-- Dos columnas: el texto y un par de fotos tipo "polaroid" -->
+      <div class="sobre-mi-texto">
+        <h2>Sobre mí</h2>
 
-      <!-- Acá irá tu foto: guardala como assets/img/foto.jpg
-           y descomentá la línea de abajo.
-           "alt" describe la imagen para quien no puede verla. -->
-      <!-- <img src="assets/img/foto.jpg" alt="Foto de Flavito, profesor de física"> -->
+        <p>
+          ¡Hola! Soy Flavio Castillo, profesor particular de física y estudiante de
+          Informática. Cursé las materias de física de Ingeniería, así que conozco
+          bien el camino: los temas que más cuestan, los errores típicos y cómo se
+          evalúan.
+        </p>
+        <p>
+          Me apasiona la física porque explica cómo funciona todo lo que nos rodea, y
+          mi objetivo es que vos también la veas así: no como fórmulas para memorizar,
+          sino como razonamientos que se pueden entender.
+        </p>
+      </div>
 
-      <p>
-        ¡Hola! Soy Flavito, estudiante de Informática. Cursé las materias de física
-        de Ingeniería, así que conozco bien el camino: los temas que más cuestan,
-        los errores típicos y cómo se evalúan.
-      </p>
-      <p>
-        Me apasiona la física porque explica cómo funciona todo lo que nos rodea, y
-        mi objetivo es que vos también la veas así: no como fórmulas para memorizar,
-        sino como razonamientos que se pueden entender.
-      </p>
+      <div class="sobre-mi-fotos">
+        <figure class="polaroid polaroid-1">
+          <img src="assets/img/sobre-mi-1.jpg" width="600" height="800" loading="lazy"
+               alt="Flavio Castillo sonriendo con el pulgar arriba">
+        </figure>
+        <figure class="polaroid polaroid-2">
+          <img src="assets/img/sobre-mi-2.jpg" width="640" height="800" loading="lazy"
+               alt="Flavio Castillo en la playa">
+        </figure>
+      </div>
     </section>
 
 
@@ -109,29 +152,32 @@
     <section id="niveles">
       <h2>Qué enseño</h2>
 
-      <article>
-        <h3>Secundaria</h3>
-        <p>Para entender los temas desde la base y aprobar con tranquilidad.</p>
-        <ul>
-          <li>Cinemática: movimiento, velocidad y aceleración</li>
-          <li>Dinámica: fuerzas y leyes de Newton</li>
-          <li>Trabajo y energía</li>
-          <li>Electricidad y circuitos</li>
-          <li>Calor y temperatura</li>
-        </ul>
-      </article>
+      <!-- class="grilla": el CSS acomoda las tarjetas en columnas -->
+      <div class="grilla">
+        <article>
+          <h3>Secundaria</h3>
+          <p>Para entender los temas desde la base y aprobar con tranquilidad.</p>
+          <ul>
+            <li>Cinemática: movimiento, velocidad y aceleración</li>
+            <li>Dinámica: fuerzas y leyes de Newton</li>
+            <li>Trabajo y energía</li>
+            <li>Electricidad y circuitos</li>
+            <li>Calor y temperatura</li>
+          </ul>
+        </article>
 
-      <article>
-        <h3>CBC</h3>
-        <p>Acompañamiento para la Física del CBC, con foco en parciales y finales.</p>
-        <ul>
-          <li>Cinemática y dinámica</li>
-          <li>Trabajo, energía y conservación</li>
-          <li>Hidrostática e hidrodinámica</li>
-          <li>Calor y termodinámica</li>
-          <li>Resolución de parciales anteriores</li>
-        </ul>
-      </article>
+        <article>
+          <h3>CBC</h3>
+          <p>Acompañamiento para la Física del CBC, con foco en parciales y finales.</p>
+          <ul>
+            <li>Cinemática y dinámica</li>
+            <li>Trabajo, energía y conservación</li>
+            <li>Hidrostática e hidrodinámica</li>
+            <li>Calor y termodinámica</li>
+            <li>Resolución de parciales anteriores</li>
+          </ul>
+        </article>
+      </div>
     </section>
 
 
@@ -141,38 +187,81 @@
     <section id="clases">
       <h2>Cómo son las clases</h2>
 
-      <article>
-        <h3>1 hora, 100% online</h3>
-        <p>Por videollamada, desde donde estés. Solo necesitás una compu, tablet o celular.</p>
-      </article>
+      <div class="grilla">
+        <article>
+          <!-- Ícono SVG: un dibujo hecho con código (líneas y círculos).
+               aria-hidden="true" = los lectores de pantalla lo ignoran (es decorativo). -->
+          <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>1 hora, 100% online</h3>
+          <p>Por videollamada, desde donde estés. Solo necesitás una compu, tablet o celular.</p>
+        </article>
 
-      <article>
-        <h3>PDF resuelto al terminar</h3>
-        <p>Después de cada clase te paso el PDF con todos los ejercicios resueltos y explicados, para que repases cuando quieras.</p>
-      </article>
+        <article>
+          <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+          <h3>PDF resuelto al terminar</h3>
+          <p>Después de cada clase te paso el PDF con todos los ejercicios resueltos y explicados, para que repases cuando quieras.</p>
+        </article>
 
-      <article>
-        <h3>Individuales</h3>
-        <p>La clase va a tu ritmo y se enfoca en lo que vos necesitás.</p>
-      </article>
+        <article>
+          <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+          <h3>Individuales</h3>
+          <p>La clase va a tu ritmo y se enfoca en lo que vos necesitás.</p>
+        </article>
 
-      <article>
-        <h3>Con tus ejercicios</h3>
-        <p>Trabajamos con tus guías, trabajos prácticos y parciales de años anteriores.</p>
-      </article>
+        <article>
+          <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>
+          <h3>Con tus ejercicios</h3>
+          <p>Trabajamos con tus guías, trabajos prácticos y parciales de años anteriores.</p>
+        </article>
 
-      <article>
-        <h3>Pizarra digital</h3>
-        <p>Resolvemos y dibujamos en vivo, como en una clase presencial.</p>
-      </article>
+        <article>
+          <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4"/><path d="M7 12l3-3 2 2 4-4"/></svg></span>
+          <h3>Pizarra digital</h3>
+          <p>Resolvemos y dibujamos en vivo, como en una clase presencial.</p>
+        </article>
+
+      </div>
 
       <!-- Pasos para empezar. <ol> = lista numerada (ordered list) -->
-      <h3>¿Cómo empezamos?</h3>
-      <ol>
+      <h3 class="pasos-titulo">¿Cómo empezamos?</h3>
+      <ol class="pasos">
         <li><strong>Escribime</strong> por WhatsApp contándome tu nivel y qué tema necesitás.</li>
         <li><strong>Coordinamos</strong> un día y horario que te quede cómodo.</li>
         <li><strong>¡Arrancamos!</strong> Te paso el link de la videollamada.</li>
       </ol>
+    </section>
+
+
+    <!-- =====================================================
+         4b. MATERIAL: muestra cómo es el PDF que se llevan.
+         Ver el material concreto genera mucha confianza.
+         ===================================================== -->
+    <section id="material">
+      <div class="material-texto">
+        <p class="etiqueta">El material de cada clase</p>
+        <h2>Te llevás todo resuelto, paso a paso</h2>
+        <p>
+          Al terminar la clase te mando el PDF con los ejercicios que trabajamos,
+          ordenados y explicados para que puedas repasar solo antes del examen.
+        </p>
+        <!-- Lista con tildes: los ✓ los dibuja el CSS -->
+        <ul class="lista-check">
+          <li>Un dibujo del problema para entender qué está pasando</li>
+          <li>Los datos ordenados y las fórmulas que se usan</li>
+          <li>Cada paso explicado, sin saltos</li>
+          <li>El resultado final bien destacado</li>
+        </ul>
+      </div>
+
+      <!-- Al tocar la imagen, se abre en tamaño completo en otra pestaña -->
+      <figure class="material-muestra">
+        <a href="assets/img/resolucion-ejemplo.svg" target="_blank" rel="noopener">
+          <img src="assets/img/resolucion-ejemplo.svg" width="600" height="800"
+               alt="Ejemplo de ejercicio de tiro oblicuo resuelto paso a paso: dibujo de la trayectoria, descomposición de la velocidad, altura máxima de 5 m y alcance de 34,6 m"
+               loading="lazy">
+        </a>
+        <figcaption>Ejemplo de resolución · Tocá para ampliar</figcaption>
+      </figure>
     </section>
 
 

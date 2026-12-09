@@ -12,6 +12,7 @@
    7. Tarjetas, listas y preguntas
    8. Reseñas y formulario
    9. Contacto y pie de página
+   10. Maquetación (etapa 3): portada, grillas e íconos
    ========================================================== */
 
 
@@ -482,4 +483,364 @@ footer {
 
 footer p {
   margin: 0;
+}
+
+
+/* ----------------------------------------------------------
+   10. MAQUETACIÓN (etapa 3)
+
+   Usamos CSS GRID: dividimos un contenedor en columnas y el
+   navegador acomoda los elementos hijos adentro.
+   Trabajamos "celular primero": por defecto todo va en UNA
+   columna, y con @media agregamos columnas en pantallas grandes.
+   ---------------------------------------------------------- */
+
+/* --- Portada: texto + foto --- */
+#inicio {
+  display: grid;
+  gap: 3.5rem;
+  align-items: center;  /* centra verticalmente texto y foto */
+  padding-top: 4rem;
+}
+
+/* @media = "aplicá estas reglas SOLO si se cumple la condición".
+   Acá: si la pantalla mide 860px de ancho o más → dos columnas.
+   "fr" = fracción del espacio libre: el texto ocupa 1.6 partes y la foto 1. */
+@media (min-width: 860px) {
+  #inicio {
+    grid-template-columns: 1.3fr 1fr;
+    padding-top: 5rem;
+  }
+}
+
+/* Caja que contiene foto + examen */
+.portada-visual {
+  width: 100%;
+  max-width: 440px;  /* ← tamaño máximo del conjunto foto + examen */
+  margin: 0 auto;
+}
+
+/* La foto ocupa el 64% de la caja; el resto queda para el examen */
+.portada-foto {
+  width: 64%;
+  margin: 0;
+}
+
+/* El marco contiene la foto, el recuadro azul y el examen */
+.foto-marco {
+  position: relative;  /* punto de referencia para los elementos "absolute" de adentro */
+  isolation: isolate;  /* mantiene el recuadro azul detrás de la foto pero visible */
+}
+
+.foto-marco > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;      /* proporción fija: 4 de ancho por 5 de alto */
+  object-fit: cover;        /* recorta la foto para llenar el espacio sin deformarla */
+  object-position: 50% 25%; /* qué parte de la foto se prioriza al recortar */
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgb(20 33 61 / 0.18);
+}
+
+/* Recuadro azul desplazado detrás de la foto.
+   inset = distancia a cada borde (arriba, derecha, abajo, izquierda).
+   z-index: -1 lo manda "atrás" de la foto. */
+.foto-marco::before {
+  content: '';
+  position: absolute;
+  inset: 1rem 1rem -1rem -1rem;
+  border: 2px solid var(--azul);
+  border-radius: 20px;
+  z-index: -1;
+}
+
+/* Hoja de examen resuelto, superpuesta a la derecha de la foto.
+   Los porcentajes se calculan sobre el ancho de la FOTO:
+   left: 78% → empieza cerca del borde derecho de la foto
+   width: 78% → mide casi lo mismo que la foto */
+.portada-examen {
+  position: absolute;
+  left: 78%;
+  top: 14%;
+  width: 78%;
+  transform: rotate(4deg);
+  transition: transform 0.3s ease;
+}
+
+/* Etiqueta "PDF resuelto" pegada arriba de la hoja */
+.examen-etiqueta {
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  transform: translateX(-50%);  /* centrada horizontalmente */
+  z-index: 1;
+  white-space: nowrap;          /* que no se parta en dos renglones */
+  background-color: var(--naranja);
+  color: var(--negro);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgb(20 33 61 / 0.18);
+}
+
+.portada-examen:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.portada-examen img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgb(20 33 61 / 0.22);
+}
+
+/* Nombre debajo de la foto */
+.foto-nombre {
+  margin-top: 1.75rem;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.foto-nombre strong {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--azul);
+  margin-bottom: 0.15rem;
+}
+
+/* display: block pone cada <span> en su propio renglón */
+.foto-nombre span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--color-texto-suave);
+}
+
+
+/* --- Material: texto + muestra del PDF --- */
+#material {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  #material {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.material-muestra {
+  margin: 0 auto;
+  max-width: 440px;
+  text-align: center;
+}
+
+.material-muestra img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgb(20 33 61 / 0.15);
+  transform: rotate(1.5deg);  /* levemente inclinada, como una hoja sobre la mesa */
+  transition: transform 0.3s ease;
+}
+
+.material-muestra a:hover img {
+  transform: rotate(0deg) scale(1.02);  /* se endereza al pasar el mouse */
+}
+
+.material-muestra figcaption {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+/* Lista con tildes en vez de viñetas */
+.lista-check {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.lista-check li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.lista-check li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: 1.35rem;
+  height: 1.35rem;
+  display: grid;
+  place-items: center;  /* centra el tilde dentro del círculo */
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--azul);
+  background-color: color-mix(in srgb, var(--naranja) 30%, var(--blanco));
+  border-radius: 50%;
+}
+
+
+/* --- Grillas de tarjetas ---
+   repeat(auto-fit, minmax(270px, 1fr)) significa:
+   "poné tantas columnas como entren, cada una de MÍNIMO 270px;
+   si sobra espacio, repartilo en partes iguales".
+   Resultado: 3 columnas en compu, 2 en tablet, 1 en celular,
+   ¡sin escribir ni una media query! */
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.5rem;
+}
+
+.grilla > article {
+  margin-bottom: 0;  /* el espacio ya lo da "gap" */
+}
+
+
+/* --- Íconos --- */
+.icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--naranja) 18%, var(--blanco));
+}
+
+/* Un SVG se puede pintar con CSS: stroke = color de la línea */
+.icono svg {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: var(--azul);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* --- Sobre mí: texto + fotos tipo polaroid --- */
+#sobre-mi {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  #sobre-mi {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+#sobre-mi p {
+  max-width: 42em;  /* líneas de largo cómodo para leer */
+}
+
+/* Truco de grid: dividimos la caja en 12 columnas y ponemos las DOS
+   fotos en la MISMA fila, ocupando columnas que se pisan (1-8 y 5-12).
+   Así quedan superpuestas sin usar position: absolute. */
+.sobre-mi-fotos {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.polaroid {
+  grid-row: 1;
+  align-self: start;  /* que cada foto mida lo suyo y no se estire */
+  margin: 0;
+  background-color: var(--blanco);
+  padding: 0.6rem 0.6rem 2.2rem;  /* abajo más ancho, como una polaroid */
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgb(20 33 61 / 0.16);
+  transition: transform 0.3s ease;
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.polaroid-1 {
+  grid-column: 1 / 8;   /* de la línea 1 a la 8 */
+  transform: rotate(-4deg);
+}
+
+.polaroid-2 {
+  grid-column: 6 / 13;  /* de la línea 6 a la 13: se pisa con la primera */
+  margin-top: 25%;      /* más abajo, para que no se tapen las caras */
+  transform: rotate(3deg);
+  z-index: 1;           /* por encima de la primera */
+}
+
+/* Al pasar el mouse, la foto se endereza y pasa adelante */
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.03);
+  z-index: 2;
+}
+
+
+/* --- Pasos "¿Cómo empezamos?" en tres columnas --- */
+.pasos-titulo {
+  margin-top: 4rem;
+}
+
+.pasos {
+  list-style: none;      /* sacamos los números automáticos... */
+  counter-reset: paso;   /* ...y creamos un contador propio llamado "paso" */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.pasos li {
+  counter-increment: paso;  /* cada <li> suma 1 al contador */
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 2px solid var(--color-borde);
+}
+
+/* Dibujamos el número con ::before y el valor del contador */
+.pasos li::before {
+  content: '0' counter(paso);
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--azul);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+
+/* --- Reseñas en columnas --- */
+#lista-resenas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+#lista-resenas > article {
+  margin-bottom: 0;
+}
+
+
+/* --- Preguntas: más angostas, se leen mejor --- */
+#preguntas details {
+  max-width: 800px;
 }

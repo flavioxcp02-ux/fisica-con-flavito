@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="Ejemplo de ejercicio de tiro oblicuo resuelto paso a paso">
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fca311"/>
+    </marker>
+    <marker id="flecha-gris" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4f586e"/>
+    </marker>
+  </defs>
+
+  <!-- Hoja -->
+  <rect x="0.5" y="0.5" width="599" height="799" rx="10" fill="#ffffff" stroke="#e5e5e5"/>
+  <rect x="0.5" y="0.5" width="599" height="6" rx="3" fill="#fca311"/>
+
+  <!-- Encabezado -->
+  <text x="40" y="50" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#14213d">Física con Flavito</text>
+  <text x="560" y="50" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#4f586e" text-anchor="end">CBC · Tiro oblicuo</text>
+  <line x1="40" y1="68" x2="560" y2="68" stroke="#e5e5e5" stroke-width="1.5"/>
+
+  <!-- Enunciado -->
+  <text x="40" y="100" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#14213d">EJERCICIO</text>
+  <text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#262626">
+    <tspan x="40" y="126">Se lanza una pelota desde el suelo con una velocidad de</tspan>
+    <tspan x="40" y="148">20 m/s y un ángulo de 30° sobre la horizontal. Calcular la</tspan>
+    <tspan x="40" y="170">altura máxima y el alcance (g = 10 m/s²).</tspan>
+  </text>
+
+  <!-- Diagrama -->
+  <rect x="40" y="192" width="520" height="228" rx="8" fill="#fafafa" stroke="#e5e5e5"/>
+  <line x1="70" y1="370" x2="540" y2="370" stroke="#4f586e" stroke-width="1.5" marker-end="url(#flecha-gris)"/>
+  <line x1="70" y1="370" x2="70" y2="212" stroke="#4f586e" stroke-width="1.5" marker-end="url(#flecha-gris)"/>
+  <text x="530" y="390" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" fill="#4f586e">x</text>
+  <text x="78" y="222" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" fill="#4f586e">y</text>
+
+  <!-- Trayectoria (parábola a escala real: h/alcance = 5/34,6) -->
+  <path d="M70,370 Q270,254.6 470,370" fill="none" stroke="#14213d" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <circle cx="470" cy="370" r="5" fill="#14213d"/>
+
+  <!-- Velocidad inicial a 30° -->
+  <line x1="70" y1="370" x2="148" y2="325" stroke="#fca311" stroke-width="3.5" marker-end="url(#flecha)"/>
+  <path d="M110,370 A40,40 0 0 0 104.6,350" fill="none" stroke="#14213d" stroke-width="1.5"/>
+  <text x="116" y="362" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#14213d">30°</text>
+  <text x="118" y="312" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="16" fill="#14213d">v<tspan dy="5" font-size="0.7em" font-style="normal" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">0</tspan><tspan dy="-5">​</tspan> = 20 m/s</text>
+
+  <!-- Altura máxima -->
+  <line x1="270" y1="370" x2="270" y2="318" stroke="#4f586e" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <circle cx="270" cy="312.3" r="6" fill="#14213d"/>
+  <line x1="276" y1="312.3" x2="322" y2="312.3" stroke="#fca311" stroke-width="3" marker-end="url(#flecha)"/>
+  <text x="328" y="306" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" fill="#14213d">v = v<tspan dy="5" font-size="0.7em" font-style="normal" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">x</tspan><tspan dy="-5">​</tspan></text>
+  <text x="278" y="350" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="15" fill="#14213d">h<tspan dy="5" font-size="0.7em" font-style="normal" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">máx</tspan><tspan dy="-5">​</tspan></text>
+
+  <!-- Alcance -->
+  <line x1="70" y1="398" x2="470" y2="398" stroke="#4f586e" stroke-width="1.2" marker-start="url(#flecha-gris)" marker-end="url(#flecha-gris)"/>
+  <rect x="236" y="390" width="68" height="16" fill="#fafafa"/>
+  <text x="270" y="403" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#4f586e" text-anchor="middle">alcance</text>
+
+  <!-- Paso 1 -->
+  <circle cx="52" cy="457" r="12" fill="#14213d"/>
+  <text x="52" y="462" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="74" y="462" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#14213d">Descomponemos la velocidad inicial</text>
+  <text x="74" y="490" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17" fill="#262626">v<tspan dy="5" font-size="0.7em" font-style="normal" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">0x</tspan><tspan dy="-5">​</tspan> = 20 · cos 30° ≈ 17,32 m/s</text>
+  <text x="74" y="516" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17" fill="#262626">v<tspan dy="5" font-size="0.7em" font-style="normal" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">0y</tspan><tspan dy="-5">​</tspan> = 20 · sen 30° = 10 m/s</text>
+
+  <!-- Paso 2 -->
+  <circle cx="52" cy="553" r="12" fill="#14213d"/>
+  <text x="52" y="558" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="74" y="558" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#14213d">Altura máxima (en el punto más alto, v<tspan dy="4" font-size="0.7em">y</tspan><tspan dy="-4"> = 0)</tspan></text>
+  <text x="74" y="586" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17" fill="#262626">h<tspan dy="5" font-size="0.7em" font-style="normal" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">máx</tspan><tspan dy="-5">​</tspan> = v<tspan dy="5" font-size="0.7em" font-style="normal" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">0y</tspan><tspan dy="-5">​</tspan>² / (2g) = 10² / (2 · 10) = 5 m</text>
+
+  <!-- Paso 3 -->
+  <circle cx="52" cy="623" r="12" fill="#14213d"/>
+  <text x="52" y="628" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="74" y="628" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#14213d">Tiempo de vuelo y alcance</text>
+  <text x="74" y="656" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17" fill="#262626">t = 2 · v<tspan dy="5" font-size="0.7em" font-style="normal" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">0y</tspan><tspan dy="-5">​</tspan> / g = 2 · 10 / 10 = 2 s</text>
+  <text x="74" y="682" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17" fill="#262626">x = v<tspan dy="5" font-size="0.7em" font-style="normal" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">0x</tspan><tspan dy="-5">​</tspan> · t = 17,32 · 2 ≈ 34,6 m</text>
+
+  <!-- Resultado -->
+  <rect x="40" y="708" width="520" height="50" rx="6" fill="#fef0d4"/>
+  <rect x="40" y="708" width="5" height="50" fill="#fca311"/>
+  <text x="62" y="739" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#14213d">Resultado:
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400">h<tspan dy="5" font-size="0.7em" font-style="normal" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">máx</tspan><tspan dy="-5">​</tspan> = 5 m</tspan>
+    <tspan font-weight="400" fill="#4f586e">  ·  </tspan>
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400">alcance ≈ 34,6 m</tspan>
+  </text>
+
+  <text x="40" y="784" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#4f586e">Ejemplo de resolución</text>
+  <text x="560" y="784" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#4f586e" text-anchor="end">Pág. 1</text>
+</svg>

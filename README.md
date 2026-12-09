@@ -50,7 +50,7 @@ y abrir http://localhost:8000
 - [x] 0. Preparación
 - [x] 1. Contenido (HTML)
 - [x] 2. Identidad visual
-- [ ] 3. Maquetación
+- [x] 3. Maquetación
 - [ ] 4. Celular primero (responsive)
 - [ ] 5. Interactividad
 - [ ] 6. Toque de física (animación)
