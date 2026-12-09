@@ -18,17 +18,23 @@
 const lienzo = document.querySelector('.fondo-fisica');
 const pincel = lienzo.getContext('2d'); // el "pincel" con el que dibujamos en 2D
 
-// Colores (en formato r, g, b)
-// En modo nocturno las líneas y planetas van en un tono claro
-// (azul oscuro sobre fondo oscuro no se vería). matchMedia nos dice
-// si el dispositivo está en modo oscuro, y se actualiza solo.
+// Colores en formato r, g, b. En modo nocturno usamos la paleta
+// nocturna (azul oscuro sobre fondo oscuro no se vería).
+// matchMedia nos dice si el dispositivo está en modo oscuro.
 const modoNocturno = window.matchMedia('(prefers-color-scheme: dark)');
-const AZUL_CLARO = '20, 33, 61';     // #14213d, para fondo claro
-const AZUL_NOCHE = '190, 200, 225';  // celeste grisáceo, para fondo oscuro
+
+const LINEAS_DIA = '20, 33, 61';      // #14213d azul
+const LINEAS_NOCHE = '253, 255, 252'; // #fdfffc blanco
+const ACENTO_DIA = '252, 163, 17';    // #fca311 naranja
+const ACENTO_NOCHE = '167, 201, 87';  // #a7c957 verde pistacho
+
 function colorLineas() {
-  return modoNocturno.matches ? AZUL_NOCHE : AZUL_CLARO;
+  return modoNocturno.matches ? LINEAS_NOCHE : LINEAS_DIA;
 }
-const NARANJA = '252, 163, 17'; // #fca311
+
+function colorAcento() {
+  return modoNocturno.matches ? ACENTO_NOCHE : ACENTO_DIA;
+}
 
 // Período (segundos por vuelta) del planeta más cercano.
 // Los demás se calculan con la 3ª ley de Kepler.
@@ -166,14 +172,14 @@ function dibujarOrbita(planeta) {
 function dibujarEstrella() {
   // Resplandor: un degradé circular de naranja a transparente
   const resplandor = pincel.createRadialGradient(estrella.x, estrella.y, 0, estrella.x, estrella.y, 28);
-  resplandor.addColorStop(0, `rgba(${NARANJA}, 0.45)`);
-  resplandor.addColorStop(1, `rgba(${NARANJA}, 0)`);
+  resplandor.addColorStop(0, `rgba(${colorAcento()}, 0.45)`);
+  resplandor.addColorStop(1, `rgba(${colorAcento()}, 0)`);
   pincel.fillStyle = resplandor;
   pincel.beginPath();
   pincel.arc(estrella.x, estrella.y, 28, 0, Math.PI * 2);
   pincel.fill();
 
-  pincel.fillStyle = `rgba(${NARANJA}, 0.95)`;
+  pincel.fillStyle = `rgba(${colorAcento()}, 0.95)`;
   pincel.beginPath();
   pincel.arc(estrella.x, estrella.y, 7, 0, Math.PI * 2);
   pincel.fill();
@@ -187,8 +193,8 @@ function dibujarVelocidad(x, y, vx, vy) {
   const yFin = y + vy * escalaFlecha;
   const direccion = Math.atan2(vy, vx);
 
-  pincel.strokeStyle = `rgba(${NARANJA}, 0.75)`;
-  pincel.fillStyle = `rgba(${NARANJA}, 0.75)`;
+  pincel.strokeStyle = `rgba(${colorAcento()}, 0.75)`;
+  pincel.fillStyle = `rgba(${colorAcento()}, 0.75)`;
   pincel.lineWidth = 2;
 
   pincel.beginPath();
@@ -211,7 +217,7 @@ function dibujarPlaneta(planeta, estado) {
   }
   pincel.beginPath();
   pincel.arc(estado.x, estado.y, planeta.radio, 0, Math.PI * 2);
-  pincel.fillStyle = planeta.naranja ? `rgba(${NARANJA}, 0.9)` : `rgba(${colorLineas()}, 0.45)`;
+  pincel.fillStyle = planeta.naranja ? `rgba(${colorAcento()}, 0.9)` : `rgba(${colorLineas()}, 0.45)`;
   pincel.fill();
 }
 

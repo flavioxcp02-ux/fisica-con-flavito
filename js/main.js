@@ -216,3 +216,4 @@ const vigilantePortada = new IntersectionObserver(([entrada]) => {
 });
 
 vigilantePortada.observe(portada);
+

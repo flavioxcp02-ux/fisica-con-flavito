@@ -26,7 +26,7 @@
    1. VARIABLES
    :root es la raíz de la página: lo que definimos acá se puede
    usar en todo el archivo con var(--nombre).
-   Ventaja: si mañana querés otro naranja, lo cambiás en UN lugar.
+   Ventaja: si mañana querés otro color, lo cambiás en UN lugar.
    ---------------------------------------------------------- */
 :root {
   /* Tu paleta */
@@ -46,11 +46,15 @@
   --color-texto:       color-mix(in srgb, var(--negro) 85%, var(--blanco));
   --color-texto-suave: color-mix(in srgb, var(--azul) 75%, var(--blanco));
   --color-acento:      var(--naranja);
+  --color-acento-hover: color-mix(in srgb, var(--naranja) 88%, var(--negro));
+  --color-texto-sobre-acento: var(--negro);  /* letra de los botones naranjas */
   --color-superficie:  var(--blanco);   /* fondo de tarjetas y campos */
   --color-texto-fuerte: var(--negro);
   --color-borde-campo: color-mix(in srgb, var(--gris) 70%, var(--azul));
   --color-encabezado:  rgb(255 255 255 / 0.92);
   --color-bloque:      var(--azul);     /* bloque de contacto */
+  --color-bloque-titulo: var(--blanco);
+  --color-bloque-texto:  color-mix(in srgb, var(--blanco) 80%, var(--azul));
   /* "Invertido": fondo oscuro con letra clara (y al revés en modo nocturno) */
   --color-invertido-fondo: var(--azul);
   --color-invertido-texto: var(--blanco);
@@ -71,27 +75,42 @@
    1b. MODO NOCTURNO
    prefers-color-scheme: dark → el celular o la compu están en
    modo oscuro. Solo cambiamos los VALORES de las variables de
-   "rol" (fondo, texto, títulos...) y toda la página se adapta.
+   "rol" (fondo, texto, acento...) y toda la página se adapta.
 
-   Paleta "Observatorio": azul tinta muy oscuro, textos claros
-   levemente azulados y el mismo naranja de acento, que sobre
-   fondo oscuro brilla como una estrella.
+   Paleta nocturna:
+     #001524  azul abismo     → fondo
+     #fdfffc  blanco          → títulos y textos
+     #a7c957  verde pistacho  → acento (botones, subrayados, estrellas)
+     #83781b  oliva mostaza   → toque cálido (bloque de contacto)
+   Los tonos intermedios (tarjetas, bordes) salen de mezclar estos
+   colores con color-mix(), sin agregar colores nuevos.
    ---------------------------------------------------------- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-fondo:        #0b1120;  /* azul tinta, casi negro */
-    --color-fondo-suave:  #131c31;
-    --color-superficie:   #161f36;  /* tarjetas, un poco más claras que el fondo */
-    --color-borde:        #26324f;
-    --color-borde-campo:  #3a4766;
-    --color-titulos:      #f1f3f8;  /* casi blanco */
-    --color-texto:        #c9cfdc;
-    --color-texto-suave:  #94a0b8;
-    --color-texto-fuerte: #ffffff;
-    --color-encabezado:   rgb(11 17 32 / 0.88);
-    --color-bloque:       #14213d;  /* tu azul de siempre, como bloque destacado */
-    --color-invertido-fondo: #f1f3f8;
-    --color-invertido-texto: #0b1120;
+    --noche-fondo:   #001524;
+    --noche-claro:   #fdfffc;
+    --noche-verde:   #a7c957;
+    --noche-mostaza: #83781b;
+
+    --color-fondo:        var(--noche-fondo);
+    --color-fondo-suave:  color-mix(in srgb, var(--noche-fondo) 94%, var(--noche-verde));
+    --color-superficie:   color-mix(in srgb, var(--noche-fondo) 91%, var(--noche-verde));
+    --color-borde:        color-mix(in srgb, var(--noche-fondo) 77%, var(--noche-verde));
+    --color-borde-campo:  color-mix(in srgb, var(--noche-fondo) 63%, var(--noche-verde));
+    --color-titulos:      var(--noche-claro);
+    --color-texto:        color-mix(in srgb, var(--noche-claro) 86%, var(--noche-fondo));
+    --color-texto-suave:  color-mix(in srgb, var(--noche-claro) 66%, var(--noche-fondo));
+    --color-texto-fuerte: var(--noche-claro);
+    --color-acento:       var(--noche-verde);
+    /* Al pasar el mouse, el botón verde se aclara un poco */
+    --color-acento-hover: color-mix(in srgb, var(--noche-verde) 85%, var(--noche-claro));
+    --color-texto-sobre-acento: var(--noche-fondo);
+    --color-encabezado:   color-mix(in srgb, var(--noche-fondo) 88%, transparent);
+    --color-bloque:       color-mix(in srgb, var(--noche-fondo) 78%, var(--noche-mostaza));
+    --color-bloque-titulo: var(--noche-claro);
+    --color-bloque-texto:  color-mix(in srgb, var(--noche-claro) 85%, var(--noche-fondo));
+    --color-invertido-fondo: var(--noche-claro);
+    --color-invertido-texto: var(--noche-fondo);
     --sombra: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
   }
 
@@ -147,14 +166,14 @@ img {
 
 /* Color del texto cuando lo seleccionás con el mouse */
 ::selection {
-  background-color: var(--naranja);
-  color: var(--negro);
+  background-color: var(--color-acento);
+  color: var(--color-texto-sobre-acento);
 }
 
 /* Enlaces dentro del texto */
 a {
   color: var(--color-titulos);
-  text-decoration-color: var(--naranja);
+  text-decoration-color: var(--color-acento);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
@@ -200,7 +219,7 @@ p {
    Ojo: el naranja sobre blanco tiene poco contraste para TEXTO,
    así que lo usamos como subrayado decorativo, no como color de letra. */
 .resaltado {
-  background-image: linear-gradient(var(--naranja), var(--naranja));
+  background-image: linear-gradient(var(--color-acento), var(--color-acento));
   background-size: 100% 0.22em;
   background-position: 0 88%;
   background-repeat: no-repeat;
@@ -230,7 +249,7 @@ p {
   height: 0.5em;
   margin-right: 0.5em;
   border-radius: 50%;
-  background-color: var(--naranja);
+  background-color: var(--color-acento);
   vertical-align: 0.1em;
 }
 
@@ -248,8 +267,8 @@ p {
   width: fit-content;  /* que mida lo que su contenido, no todo el ancho */
   align-items: center;
   gap: 0.6rem;
-  background-color: color-mix(in srgb, var(--naranja) 15%, var(--color-fondo));
-  border: 1px solid color-mix(in srgb, var(--naranja) 45%, var(--color-fondo));
+  background-color: color-mix(in srgb, var(--color-acento) 15%, var(--color-fondo));
+  border: 1px solid color-mix(in srgb, var(--color-acento) 45%, var(--color-fondo));
   border-radius: 12px;
   padding: 0.6rem 1rem;
   margin-bottom: 1.5rem;
@@ -296,15 +315,110 @@ p {
   transform: translateY(-2px);  /* sube un poquito */
 }
 
-/* Naranja con texto negro: así el contraste es muy bueno */
+/* --- Botón principal: "tecla" con flecha ---
+   Pensado para invitar al clic y que apretarlo sea satisfactorio:
+   1. Relieve: un "canto" más oscuro debajo (sombra sin desenfoque)
+      hace que el botón sobresalga como una tecla.
+   2. Flecha →: invita a avanzar. Cada tanto da un empujoncito
+      y al pasar el mouse se adelanta.
+   3. Brillo de caricatura: cada tanto cruza el botón una franja
+      blanca, como el reflejo de los objetos metálicos en los dibujos.
+   4. Mouse encima: el botón sube y el canto crece ("¡apretame!").
+   5. Clic: se hunde de golpe (el canto desaparece), como una tecla.
+   Los tonos salen de --color-acento: naranja de día, verde de noche. */
 .boton-principal {
-  background-color: var(--naranja);
-  color: var(--negro);
-  box-shadow: 0 6px 18px rgb(252 163 17 / 0.3);
+  --canto: 4px;  /* cuánto sobresale el botón */
+  --color-canto: color-mix(in srgb, var(--color-acento) 62%, #000000);
+  position: relative;
+  overflow: hidden;      /* el brillo no se sale del botón */
+  isolation: isolate;    /* el brillo queda detrás del texto */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background-color: var(--color-acento);
+  color: var(--color-texto-sobre-acento);
+  box-shadow:
+    0 var(--canto) 0 var(--color-canto),                          /* el canto */
+    0 calc(var(--canto) + 8px) 18px -6px color-mix(in srgb, var(--color-acento) 55%, transparent); /* sombra suave en el piso */
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),  /* con un pequeño "rebote" */
+              box-shadow 0.15s ease, filter 0.15s ease;
 }
 
+/* La flecha, dibujada con CSS (no hace falta tocar el HTML) */
+.boton-principal::after {
+  content: '→';
+  font-size: 1.15em;
+  line-height: 1;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Mouse encima: sube, el canto crece y la flecha se adelanta */
 .boton-principal:hover {
-  background-color: color-mix(in srgb, var(--naranja) 88%, var(--negro));
+  --canto: 6px;
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.boton-principal:hover::after {
+  transform: translateX(5px);
+}
+
+/* Apretado: baja hasta tocar "el piso" y el canto desaparece.
+   Sin transición al bajar → se siente instantáneo, como una tecla real */
+.boton-principal:active {
+  --canto: 0px;
+  transform: translateY(4px) scale(0.98);
+  filter: brightness(0.96);
+  transition-duration: 0.05s;
+}
+
+/* El brillo de caricatura: dos franjas blancas inclinadas (una
+   gruesa y una finita), con bordes duros como en un dibujo vectorial.
+   Arranca escondido a la izquierda del botón (left: -60px). */
+.boton-principal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60px;
+  width: 34px;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.5) 0 55%,   /* franja gruesa */
+    transparent 55% 72%,            /* hueco */
+    rgb(255 255 255 / 0.5) 72% 100% /* franja finita */
+  );
+  transform: skewX(-20deg);
+  z-index: -1;           /* detrás del texto, delante del fondo */
+  pointer-events: none;
+}
+
+/* Animaciones que se repiten cada 4 segundos, coordinadas:
+   primero cruza el brillo y, justo después, la flecha da un
+   empujoncito. Solo si la persona no pidió "reducir movimiento". */
+@media (prefers-reduced-motion: no-preference) {
+  .boton-principal::before {
+    animation: brillo 4s ease-in-out infinite;
+  }
+
+  .boton-principal:not(:hover)::after {
+    animation: empujoncito 4s ease-in-out infinite;
+  }
+
+  /* El brillo descansa escondido y, entre el 60% y el 78% del
+     ciclo, cruza el botón de izquierda a derecha */
+  @keyframes brillo {
+    0%, 60%   { left: -60px; }
+    78%, 100% { left: calc(100% + 30px); }
+  }
+
+  @keyframes empujoncito {
+    0%, 80%, 100% { transform: translateX(0); }
+    86%           { transform: translateX(5px); }
+    92%           { transform: translateX(0); }
+    96%           { transform: translateX(3px); }
+  }
 }
 
 .boton-secundario {
@@ -356,7 +470,7 @@ header {
 
 .logo span {
   color: var(--color-texto-fuerte);
-  border-bottom: 3px solid var(--naranja);
+  border-bottom: 3px solid var(--color-acento);
 }
 
 /* --- Botón hamburguesa --- */
@@ -487,7 +601,7 @@ main section + section {
 article {
   background-color: var(--color-superficie);
   border: 1px solid var(--color-borde);
-  border-top: 3px solid var(--naranja);
+  border-top: 3px solid var(--color-acento);
   border-radius: var(--radio);
   box-shadow: var(--sombra);
   padding: 1.75rem;
@@ -501,7 +615,7 @@ article ul:last-child {
 
 /* ::marker = la viñeta o el número de cada ítem de una lista */
 li::marker {
-  color: var(--naranja);
+  color: var(--color-acento);
   font-weight: 600;
 }
 
@@ -522,7 +636,7 @@ summary {
 }
 
 summary::marker {
-  color: var(--naranja);
+  color: var(--color-acento);
 }
 
 details p {
@@ -546,7 +660,7 @@ details p {
 
 /* Las estrellas de cada reseña */
 #lista-resenas span[role="img"] {
-  color: var(--naranja);
+  color: var(--color-acento);
   font-size: 1.2rem;
   letter-spacing: 0.1em;
 }
@@ -596,7 +710,7 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--color-titulos);
-  box-shadow: 0 0 0 4px rgb(252 163 17 / 0.3);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-acento) 30%, transparent);
 }
 
 fieldset {
@@ -618,7 +732,7 @@ legend {
 fieldset label {
   display: inline-block;
   font-weight: 400;
-  color: var(--naranja);
+  color: var(--color-acento);
   letter-spacing: 0.05em;
   margin: 0.25rem 1rem 0.25rem 0;
   cursor: pointer;
@@ -646,11 +760,11 @@ input[type="radio"] {
 }
 
 #contacto h2 {
-  color: var(--blanco);
+  color: var(--color-bloque-titulo);
 }
 
 #contacto p {
-  color: color-mix(in srgb, var(--blanco) 80%, var(--azul));
+  color: var(--color-bloque-texto);
 }
 
 #contacto .boton {
@@ -824,7 +938,7 @@ footer p {
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--color-titulos);
-  background-color: color-mix(in srgb, var(--naranja) 30%, var(--color-fondo));
+  background-color: color-mix(in srgb, var(--color-acento) 30%, var(--color-fondo));
   border-radius: 50%;
 }
 
@@ -855,7 +969,7 @@ footer p {
   height: 3rem;
   margin-bottom: 1rem;
   border-radius: 12px;
-  background-color: color-mix(in srgb, var(--naranja) 18%, var(--color-fondo));
+  background-color: color-mix(in srgb, var(--color-acento) 18%, var(--color-fondo));
 }
 
 /* Un SVG se puede pintar con CSS: stroke = color de la línea */
@@ -1171,7 +1285,7 @@ footer p {
 /* El pack recomendado: borde azul y etiqueta arriba */
 .pack-destacado {
   border: 2px solid var(--color-titulos);
-  border-top: 5px solid var(--naranja);
+  border-top: 5px solid var(--color-acento);
 }
 
 .pack-etiqueta {
@@ -1296,7 +1410,7 @@ footer p + p {
 
 .footer-marca span {
   color: var(--color-texto-fuerte);
-  border-bottom: 2px solid var(--naranja);
+  border-bottom: 2px solid var(--color-acento);
 }
 
 footer a {
