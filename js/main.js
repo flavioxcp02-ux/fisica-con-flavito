@@ -123,3 +123,96 @@ Comentario: ${datos.get('comentario')}`;
 
   formulario.reset(); // vacía el formulario
 });
+
+
+// ----------------------------------------------------------
+// 3. MENÚ HAMBURGUESA (celular)
+// ----------------------------------------------------------
+
+const encabezado = document.querySelector('header');
+const botonMenu = document.querySelector('.menu-boton');
+
+// Abre o cierra el menú. "abrir" es true o false.
+function cambiarMenu(abrir) {
+  // classList.toggle(clase, condición): agrega la clase si es true, la saca si es false
+  encabezado.classList.toggle('menu-abierto', abrir);
+  botonMenu.setAttribute('aria-expanded', abrir);
+  botonMenu.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+}
+
+// Al tocar el botón ☰: si estaba cerrado lo abre, y viceversa
+botonMenu.addEventListener('click', () => {
+  const estaAbierto = encabezado.classList.contains('menu-abierto');
+  cambiarMenu(!estaAbierto);
+});
+
+// Al tocar un enlace del menú, lo cerramos (si no, tapa la sección)
+document.querySelectorAll('nav a').forEach((enlace) => {
+  enlace.addEventListener('click', () => cambiarMenu(false));
+});
+
+// La tecla Escape también cierra el menú
+document.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Escape') {
+    cambiarMenu(false);
+  }
+});
+
+
+// ----------------------------------------------------------
+// 4. APARICIÓN AL BAJAR
+// IntersectionObserver es un "vigilante": nos avisa cuando un
+// elemento entra (o sale) de la pantalla. Mucho más eficiente que
+// revisar la posición de todo cada vez que el usuario mueve el scroll.
+// ----------------------------------------------------------
+
+// ¿La persona pidió "reducir movimiento" en su dispositivo?
+const prefiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!prefiereMenosMovimiento) {
+  // Elegimos qué elementos van a aparecer (con selectores, como en CSS)
+  const elementosAnimados = document.querySelectorAll(
+    'main section h2, .grilla > article, .pasos li, .sobre-mi-fotos, ' +
+    '.material-muestra, #preguntas details, #contacto, .nota-padres, .medios-pago'
+  );
+
+  const vigilante = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('visible');
+        vigilante.unobserve(entrada.target); // ya apareció: dejamos de vigilarlo
+      }
+    });
+  }, {
+    threshold: 0.15,                  // avisar cuando se ve al menos el 15%
+    rootMargin: '0px 0px -40px 0px',  // ...y un poquito antes del borde de abajo
+  });
+
+  elementosAnimados.forEach((elemento) => {
+    // Posición del elemento entre sus "hermanos" (0, 1, 2...), máximo 4.
+    // Sirve para que las tarjetas aparezcan una después de la otra.
+    const hermanos = Array.from(elemento.parentElement.children);
+    const posicion = Math.min(hermanos.indexOf(elemento), 4);
+    elemento.style.setProperty('--retraso', `${posicion * 90}ms`);
+
+    elemento.classList.add('aparecer');
+    vigilante.observe(elemento);
+  });
+}
+
+
+// ----------------------------------------------------------
+// 5. BOTÓN FLOTANTE DE WHATSAPP
+// Se muestra solo cuando la portada ya NO está en pantalla
+// (mientras se ve la portada, ya está su propio botón).
+// ----------------------------------------------------------
+
+const botonFlotante = document.querySelector('.whatsapp-flotante');
+const portada = document.getElementById('inicio');
+
+const vigilantePortada = new IntersectionObserver(([entrada]) => {
+  // [entrada] toma el primer (y único) elemento de la lista
+  botonFlotante.classList.toggle('mostrar', !entrada.isIntersecting);
+});
+
+vigilantePortada.observe(portada);

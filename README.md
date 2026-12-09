@@ -51,8 +51,8 @@ y abrir http://localhost:8000
 - [x] 1. Contenido (HTML)
 - [x] 2. Identidad visual
 - [x] 3. Maquetación
-- [ ] 4. Celular primero (responsive)
-- [ ] 5. Interactividad
+- [x] 4. Celular primero (responsive)
+- [x] 5. Interactividad
 - [ ] 6. Toque de física (animación)
 - [ ] 7. Contacto (WhatsApp / formulario)
 - [ ] 8. Pulido (SEO, accesibilidad)

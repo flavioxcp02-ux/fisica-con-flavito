@@ -7,7 +7,7 @@
   <title>Física con Flavito | Clases particulares online de física para secundaria y CBC</title>
 
   <!-- Descripción que muestra Google debajo del título en los resultados -->
-  <meta name="description" content="Aprobá física con clases particulares online de 1 hora para secundaria y CBC. Explicaciones simples, tus propios ejercicios y el PDF resuelto al terminar cada clase.">
+  <meta name="description" content="Aprobá física con clases particulares online de 1 hora para secundaria y CBC. Explicaciones simples, tus propios ejercicios y el PDF resuelto al terminar cada clase. ¡La primera clase es gratis!">
 
 
   <!-- Tipografías de Google Fonts:
@@ -32,13 +32,24 @@
   <header>
     <a href="#inicio" class="logo">Física con <span>Flavito</span></a>
 
-    <nav>
+    <!-- Botón "hamburguesa" (☰): solo se ve en el celular.
+         aria-expanded le dice a los lectores de pantalla si el menú está
+         abierto (true) o cerrado (false). JavaScript lo va cambiando.
+         Los 3 <span> son las 3 rayitas, dibujadas con CSS. -->
+    <button class="menu-boton" type="button" aria-expanded="false"
+            aria-controls="menu-principal" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="menu-principal">
       <ul>
         <!-- href="#sobre-mi" salta a la sección que tiene id="sobre-mi" -->
         <li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="#niveles">Qué enseño</a></li>
-        <li><a href="#clases">Cómo son las clases</a></li>
-        <li><a href="#material">Material</a></li>
+        <li><a href="#clases">Las clases</a></li>
+        <li><a href="#packs">Packs</a></li>
         <li><a href="#resenas">Reseñas</a></li>
         <li><a href="#preguntas">Preguntas</a></li>
         <li><a href="#contacto">Contacto</a></li>
@@ -73,40 +84,35 @@
              Formato: https://wa.me/<código país><número>?text=<mensaje>
              54 = Argentina, 9 = celular, 11 = área, y luego el número.
              target="_blank" lo abre en otra pestaña. -->
-        <a href="https://wa.me/5491176320746?text=Hola%20Flavito%2C%20quiero%20consultar%20por%20clases%20de%20f%C3%ADsica."
+        <!-- Destacado: la primera clase gratis (baja el "riesgo" de probar) -->
+        <p class="destacado-gratis">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+          <span><strong>Tu primera clase es gratis</strong> y sin compromiso.</span>
+        </p>
+
+        <a href="https://wa.me/5491176320746?text=Hola%20Flavito%2C%20quiero%20pedir%20mi%20primera%20clase%20gratis%20de%20f%C3%ADsica."
            class="boton boton-principal" target="_blank" rel="noopener">
-          Consultá por WhatsApp
+          Pedí tu clase gratis
         </a>
         <a href="#niveles" class="boton boton-secundario">Ver qué enseño</a>
       </div>
 
-      <!-- Columna derecha: tu foto + una hoja de examen resuelto superpuesta.
-           .portada-visual es la "caja" que las contiene a las dos. -->
-      <div class="portada-visual">
+      <!-- Columna derecha: tu foto con tu nombre.
+           <figure> = una imagen con su texto asociado (<figcaption>).
+           width y height le avisan al navegador la proporción de la foto
+           ANTES de descargarla, así la página no "salta" al cargar. -->
+      <figure class="portada-foto">
+        <div class="foto-marco">
+          <img src="assets/img/foto.jpg" width="756" height="1344"
+               alt="Flavio Castillo, profesor particular de física y estudiante de Informática">
+        </div>
 
-        <!-- <figure> = una imagen con su texto asociado (<figcaption>).
-             width y height le avisan al navegador la proporción de la foto
-             ANTES de descargarla, así la página no "salta" al cargar. -->
-        <figure class="portada-foto">
-          <div class="foto-marco">
-            <img src="assets/img/foto.jpg" width="756" height="1344"
-                 alt="Flavio Castillo, profesor particular de física y estudiante de Informática">
-
-            <!-- La hoja resuelta: al tocarla, baja a la sección "Material" -->
-            <a href="#material" class="portada-examen">
-              <span class="examen-etiqueta">PDF resuelto</span>
-              <img src="assets/img/resolucion-ejemplo.svg" width="600" height="800"
-                   alt="Ejemplo de examen de física resuelto paso a paso">
-            </a>
-          </div>
-
-          <figcaption class="foto-nombre">
-            <strong>Flavio Castillo</strong>
-            <span>Profesor de física</span>
-            <span>Estudiante de Informática</span>
-          </figcaption>
-        </figure>
-      </div>
+        <figcaption class="foto-nombre">
+          <strong>Flavio Castillo</strong>
+          <span>Profesor de física</span>
+          <span>Estudiante de Informática</span>
+        </figcaption>
+      </figure>
     </section>
 
 
@@ -227,8 +233,22 @@
       <ol class="pasos">
         <li><strong>Escribime</strong> por WhatsApp contándome tu nivel y qué tema necesitás.</li>
         <li><strong>Coordinamos</strong> un día y horario que te quede cómodo.</li>
-        <li><strong>¡Arrancamos!</strong> Te paso el link de la videollamada.</li>
+        <li><strong>¡Arrancamos!</strong> Tu primera clase es gratis: te paso el link de la videollamada.</li>
       </ol>
+
+      <!-- Nota para madres y padres. <aside> = contenido "al costado"
+           del tema principal: complementa, pero no es lo central. -->
+      <aside class="nota-padres">
+        <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 21c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 14.6c.3 0 .7-.1 1-.1 2.5 0 4.5 2 4.5 4.5"/></svg></span>
+        <div>
+          <h3>¿Sos madre o padre?</h3>
+          <p>
+            Si te sirve, después de cada clase te puedo mandar un mensaje breve con
+            los temas que vimos y cómo viene avanzando. <strong>Es totalmente
+            opcional</strong> y lo acordamos junto con el alumno.
+          </p>
+        </div>
+      </aside>
     </section>
 
 
@@ -262,6 +282,67 @@
         </a>
         <figcaption>Ejemplo de resolución · Tocá para ampliar</figcaption>
       </figure>
+    </section>
+
+
+    <!-- =====================================================
+         4c. PACKS: formas de tomar clases (sin precios: se consultan).
+         Cada tarjeta tiene su propio botón con un mensaje distinto,
+         así sabés por cuál opción te escriben.
+         ===================================================== -->
+    <section id="packs">
+      <h2>Elegí cómo tomar tus clases</h2>
+      <p class="seccion-intro">
+        Cualquiera sea la opción, <strong>la primera clase es gratis</strong>.
+        Consultame los valores por WhatsApp.
+      </p>
+
+      <div class="grilla">
+        <article class="pack">
+          <h3>Clase suelta</h3>
+          <p class="pack-detalle">1 clase de 1 hora</p>
+          <ul class="lista-check">
+            <li>Para una duda puntual o un tema específico</li>
+            <li>Sin compromiso de continuidad</li>
+            <li>PDF resuelto al terminar</li>
+          </ul>
+          <a href="https://wa.me/5491176320746?text=Hola%20Flavito%2C%20quiero%20consultar%20por%20una%20clase%20suelta%20de%20f%C3%ADsica."
+             class="boton boton-secundario" target="_blank" rel="noopener">Consultar</a>
+        </article>
+
+        <!-- pack-destacado: la opción que recomendás, resaltada -->
+        <article class="pack pack-destacado">
+          <span class="pack-etiqueta">Recomendado</span>
+          <h3>Pack mensual</h3>
+          <p class="pack-detalle">4 clases · 1 por semana</p>
+          <ul class="lista-check">
+            <li>Acompañamiento durante toda la cursada</li>
+            <li>Vamos al ritmo de lo que ves en clase</li>
+            <li>Mejor precio por clase</li>
+            <li>PDF resuelto de cada clase</li>
+          </ul>
+          <a href="https://wa.me/5491176320746?text=Hola%20Flavito%2C%20quiero%20consultar%20por%20el%20pack%20mensual%20de%204%20clases%20de%20f%C3%ADsica."
+             class="boton boton-principal" target="_blank" rel="noopener">Consultar</a>
+        </article>
+
+        <article class="pack">
+          <h3>Pack examen</h3>
+          <p class="pack-detalle">3 clases antes de tu parcial o final</p>
+          <ul class="lista-check">
+            <li>Repaso intensivo de los temas que entran</li>
+            <li>Resolvemos exámenes anteriores</li>
+            <li>PDF resuelto de cada clase</li>
+          </ul>
+          <a href="https://wa.me/5491176320746?text=Hola%20Flavito%2C%20quiero%20consultar%20por%20el%20pack%20examen%20de%20f%C3%ADsica."
+             class="boton boton-secundario" target="_blank" rel="noopener">Consultar</a>
+        </article>
+      </div>
+
+      <!-- Medios de pago -->
+      <p class="medios-pago">
+        <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg></span>
+        <span>Pagás por <strong>transferencia bancaria</strong> o <strong>Mercado Pago</strong>.</span>
+      </p>
     </section>
 
 
@@ -332,8 +413,18 @@
       <h2>Preguntas frecuentes</h2>
 
       <details>
+        <summary>¿La primera clase es gratis?</summary>
+        <p>Sí. La primera clase de 1 hora es gratis y sin compromiso: así ves si mi forma de explicar te sirve antes de decidir.</p>
+      </details>
+
+      <details>
         <summary>¿Cuánto cuesta una clase?</summary>
-        <p>Escribime por WhatsApp y te paso los valores actualizados según el nivel y la cantidad de clases.</p>
+        <p>La primera es gratis. Para las siguientes, escribime por WhatsApp y te paso los valores actualizados según el nivel y la opción que elijas (clase suelta o pack).</p>
+      </details>
+
+      <details>
+        <summary>¿Cómo se paga?</summary>
+        <p>Por transferencia bancaria o Mercado Pago.</p>
       </details>
 
       <details>
@@ -373,11 +464,11 @@
          ===================================================== -->
     <section id="contacto">
       <h2>¿Empezamos?</h2>
-      <p>Escribime y coordinamos tu primera clase. Te respondo a la brevedad.</p>
+      <p><strong>Tu primera clase es gratis.</strong> Escribime y la coordinamos. Te respondo a la brevedad.</p>
 
-      <a href="https://wa.me/5491176320746?text=Hola%20Flavito%2C%20quiero%20consultar%20por%20clases%20de%20f%C3%ADsica."
+      <a href="https://wa.me/5491176320746?text=Hola%20Flavito%2C%20quiero%20pedir%20mi%20primera%20clase%20gratis%20de%20f%C3%ADsica."
          class="boton boton-principal" target="_blank" rel="noopener">
-        Escribime por WhatsApp
+        Pedí tu clase gratis
       </a>
       <p class="telefono">+54 9 11 7632-0746</p>
     </section>
@@ -392,6 +483,27 @@
     <!-- &copy; es un "código" de HTML que se ve como © -->
     <p>&copy; 2026 Física con Flavito · Clases particulares online de física</p>
   </footer>
+
+  <!-- =====================================================
+       BOTÓN FLOTANTE DE WHATSAPP
+       Queda fijo en la esquina. JavaScript lo muestra recién
+       cuando la portada deja de verse (ahí ya tiene su botón).
+       aria-label: como en celular solo se ve el ícono, este texto
+       es lo que leen los lectores de pantalla.
+       ===================================================== -->
+  <a href="https://wa.me/5491176320746?text=Hola%20Flavito%2C%20quiero%20consultar%20por%20clases%20de%20f%C3%ADsica."
+     class="whatsapp-flotante" target="_blank" rel="noopener"
+     aria-label="Escribime por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <!-- Globo de diálogo -->
+      <path d="M3 21l1.65-4.5A9 9 0 1 1 7.5 19.5z"/>
+      <!-- Teléfono (dibujado más chico con transform) -->
+      <g transform="translate(7.3 7.3) scale(0.4)">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </g>
+    </svg>
+    <span class="whatsapp-texto">Escribime</span>
+  </a>
 
   <script src="js/main.js"></script>
 </body>
