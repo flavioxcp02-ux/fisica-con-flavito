@@ -138,7 +138,13 @@ h3 {
 
 /* clamp(mínimo, ideal, máximo): el tamaño se adapta al ancho de
    la pantalla, pero nunca baja del mínimo ni pasa del máximo. */
-h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); }
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  /* word-spacing: espacio EXTRA entre palabras.
+     En "em" para que crezca junto con el tamaño de la letra.
+     ← Si lo querés más o menos separado, cambiá este número. */
+  word-spacing: 0.1em;
+}
 h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
 h3 { font-size: 1.3rem; }
 
