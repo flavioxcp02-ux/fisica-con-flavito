@@ -29,6 +29,9 @@
    Ventaja: si mañana querés otro color, lo cambiás en UN lugar.
    ---------------------------------------------------------- */
 :root {
+  /* Le avisamos al navegador que la página ya tiene modo claro y
+     oscuro propios, para que no la "oscurezca" por su cuenta */
+  color-scheme: light dark;
   /* Tu paleta */
   --blanco:  #ffffff;
   --gris:    #e5e5e5;
