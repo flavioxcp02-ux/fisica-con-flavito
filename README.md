@@ -1,40 +1,115 @@
-# Física con Flavito — Web
+# Física con Flavito
 
-🌐 **Publicada en:** https://flavioxcp02-ux.github.io/fisica-con-flavito/
+**Sitio web de clases particulares online de física para secundaria y CBC.**
 
-Página web para promocionar clases particulares de física.
+🌐 **Ver el sitio:** https://flavioxcp02-ux.github.io/fisica-con-flavito/
+
+![Vista previa de Física con Flavito](assets/img/compartir.jpg)
+
+---
+
+## Sobre el proyecto
+
+Página de una sola sección (*one-page*) para presentar mis clases de física y que
+los alumnos (o sus madres y padres) puedan consultarme fácilmente por WhatsApp.
+
+Está hecha con **HTML, CSS y JavaScript puro**, sin frameworks ni herramientas
+de compilación, como proyecto para aprender desarrollo web.
+
+## Cómo lo hice
+
+Desarrollé este sitio **con asistencia de IA, usando
+[Claude Code](https://claude.com/claude-code)**, trabajando por etapas:
+estructura, diseño, maquetación, versión para celular, interactividad,
+animación, SEO y publicación.
+
+**Mi rol en el proyecto:**
+
+- Definí los objetivos, el contenido, la identidad visual (paleta, tono) y las
+  funcionalidades, y tomé las decisiones de diseño en cada etapa.
+- Revisé y probé cada cambio en el navegador (computadora y celular) antes de
+  aprobarlo.
+- Publiqué el sitio con Git y GitHub Pages, y lo mantengo.
+- Usé el proyecto para **aprender**: el código está comentado en español,
+  explicando cada concepto (Grid, Flexbox, eventos del DOM, `fetch`, Canvas,
+  `IntersectionObserver`, accesibilidad, SEO, etc.).
+
+## Funcionalidades
+
+- 📱 **Diseño adaptable** (*responsive*): pensado primero para celular, con menú
+  hamburguesa y encabezado fijo.
+- 🪐 **Fondo animado con física real**: planetas que orbitan siguiendo las
+  **leyes de Kepler** (se resuelve la ecuación de Kepler con el método de Newton),
+  dibujados en un `<canvas>`.
+- ⭐ **Reseñas de alumnos**: se cargan desde un archivo JSON y se ordenan de mayor
+  a menor puntuación, con el promedio calculado automáticamente. Los alumnos
+  envían su reseña por WhatsApp desde un formulario.
+- 💬 **Contacto directo por WhatsApp**, con mensajes ya escritos según el botón
+  (clase gratis, clase suelta, pack mensual) y botón flotante.
+- ✨ **Animaciones al hacer scroll** con `IntersectionObserver`.
+- ♿ **Accesibilidad**: HTML semántico, textos alternativos, navegación con
+  teclado, enlace "saltar al contenido" y respeto por la preferencia de
+  "reducir movimiento".
+- 🔎 **SEO**: descripción para buscadores, datos estructurados (schema.org /
+  JSON-LD) y vista previa al compartir el link en redes (Open Graph).
 
 ## Tecnologías
-- HTML, CSS y JavaScript puro (sin frameworks ni compilación).
+
+| | |
+|---|---|
+| **HTML5** | Estructura semántica |
+| **CSS3** | Variables, Grid, Flexbox, `clamp()`, `color-mix()`, media queries, animaciones |
+| **JavaScript** | DOM, eventos, `fetch` + JSON, `IntersectionObserver`, `ResizeObserver`, Canvas 2D |
+| **GitHub Pages** | Hosting gratuito |
 
 ## Estructura
+
 ```
-index.html        → contenido de la página
-css/styles.css    → estilos
-js/main.js        → interactividad (reseñas, formulario, menú, animaciones)
-js/fisica.js      → fondo animado de la portada (órbitas de Kepler)
-data/resenas.json → reseñas publicadas
-assets/img/       → imágenes (foto, logo)
-assets/icons/     → íconos SVG
+index.html          → contenido de la página
+css/styles.css      → estilos
+js/main.js          → reseñas, formulario, menú, animaciones al hacer scroll
+js/fisica.js        → fondo animado de la portada (órbitas de Kepler)
+data/resenas.json   → reseñas publicadas
+assets/img/         → fotos e imágenes
+assets/icons/       → favicon e íconos
 ```
 
-## Cómo verla localmente
-**Opción A (recomendada):** en VS Code, instalar la extensión *Live Server*,
+---
+
+## Guía de mantenimiento
+
+### Ver la página en la compu
+
+**Opción A (recomendada):** en VS Code, con la extensión *Live Server*,
 clic derecho en `index.html` → *Open with Live Server*.
 
 **Opción B:** desde la terminal, en esta carpeta:
+
 ```bash
 python3 -m http.server 8000
 ```
+
 y abrir http://localhost:8000
 
 > Ojo: si abrís `index.html` con doble clic (dirección `file://...`), las reseñas
 > no cargan. Usá siempre Live Server o la opción B.
 
-## Cómo publicar una reseña
-1. La reseña te llega por WhatsApp desde el formulario de la web.
+### Publicar cambios
+
+Cada `git push` actualiza el sitio automáticamente en 1 o 2 minutos:
+
+```bash
+git add .
+git commit -m "Descripción del cambio"
+git push
+```
+
+### Publicar una reseña
+
+1. La reseña llega por WhatsApp desde el formulario de la web.
 2. Agregala en `data/resenas.json`, respetando este formato (las reseñas van
    separadas por comas, y la última no lleva coma al final):
+
 ```json
 [
   {
@@ -46,17 +121,10 @@ y abrir http://localhost:8000
   }
 ]
 ```
-3. Guardá. La página las ordena sola: más estrellas primero y, si empatan,
-   la más reciente primero.
 
-## Plan de etapas
-- [x] 0. Preparación
-- [x] 1. Contenido (HTML)
-- [x] 2. Identidad visual
-- [x] 3. Maquetación
-- [x] 4. Celular primero (responsive)
-- [x] 5. Interactividad
-- [x] 6. Toque de física (animación)
-- [x] 7. Contacto (WhatsApp; formulario por email descartado)
-- [x] 8. Pulido (SEO, accesibilidad)
-- [ ] 9. Publicación
+3. Guardá y publicá con `git push`. La página las ordena sola: más estrellas
+   primero y, si empatan, la más reciente primero.
+
+---
+
+© 2026 Flavio Castillo
