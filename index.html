@@ -9,6 +9,82 @@
   <!-- Descripción que muestra Google debajo del título en los resultados -->
   <meta name="description" content="Aprobá física con clases particulares online de 1 hora para secundaria y CBC. Explicaciones simples, tus propios ejercicios y el PDF resuelto al terminar cada clase. ¡La primera clase es gratis!">
 
+  <!-- =====================================================
+       VISTA PREVIA AL COMPARTIR (Open Graph)
+       Lo que muestran WhatsApp, Instagram, Facebook, etc. cuando
+       alguien pega el link: una tarjeta con imagen, título y texto.
+       WhatsApp necesita la dirección COMPLETA de la imagen.
+       ⚠️ Si algún día ponés dominio propio, cambiá la dirección
+       en og:image y og:url por la nueva.
+       ===================================================== -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Física con Flavito">
+  <meta property="og:title" content="Física con Flavito · Aprobá física sin complicarte">
+  <meta property="og:description" content="Clases particulares online de física para secundaria y CBC, de 1 hora y con el PDF resuelto. ¡La primera clase es gratis!">
+  <meta property="og:image" content="https://flavioxcp02-ux.github.io/fisica-con-flavito/assets/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Física con Flavito: Aprobá física sin complicarte. Tu primera clase es gratis.">
+  <meta property="og:url" content="https://flavioxcp02-ux.github.io/fisica-con-flavito/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- =====================================================
+       ÍCONOS: el de la pestaña del navegador (favicon) y el que
+       aparece si alguien guarda la página en la pantalla del celular.
+       ===================================================== -->
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <!-- Color de la barra del navegador en celulares -->
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- =====================================================
+       DATOS ESTRUCTURADOS (JSON-LD)
+       Información "para robots": le explica a Google, en un formato
+       que entiende (schema.org), que esto es un servicio de clases de
+       física, quién lo da y que la primera clase es gratis.
+       No se ve en la página.
+       ===================================================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Clases particulares online de física",
+    "serviceType": "Clases particulares de física",
+    "description": "Aprobá física con clases particulares online de 1 hora para secundaria y CBC. Explicaciones simples, tus propios ejercicios y el PDF resuelto al terminar cada clase. ¡La primera clase es gratis!",
+    "areaServed": "AR",
+    "availableChannel": {
+      "@type": "ServiceChannel",
+      "serviceUrl": "https://wa.me/5491176320746"
+    },
+    "audience": {
+      "@type": "EducationalAudience",
+      "educationalRole": "student"
+    },
+    "provider": {
+      "@type": "Person",
+      "name": "Flavio Castillo",
+      "jobTitle": "Profesor particular de física",
+      "telephone": "+54 9 11 7632-0746",
+      "knowsAbout": [
+        "Física",
+        "Cinemática",
+        "Dinámica",
+        "Trabajo y energía",
+        "Hidrostática",
+        "Termodinámica"
+      ]
+    },
+    "offers": {
+      "@type": "Offer",
+      "name": "Primera clase gratis",
+      "price": "0",
+      "priceCurrency": "ARS"
+    }
+  }
+  </script>
+
 
   <!-- Tipografías de Google Fonts:
        - Fraunces: con serifas, elegante y "académica" → títulos
@@ -16,12 +92,17 @@
        "preconnect" adelanta la conexión para que carguen más rápido. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
+
+  <!-- Enlace "saltar al contenido": invisible hasta que alguien navega
+       con el teclado (Tab). Permite saltear el menú y ir directo a lo
+       importante. Es una práctica básica de accesibilidad. -->
+  <a href="#contenido" class="saltar-contenido">Saltar al contenido</a>
 
   <!-- =====================================================
        ENCABEZADO: logo/nombre + menú de navegación.
@@ -58,7 +139,7 @@
   </header>
 
   <!-- <main> envuelve el contenido principal (hay uno solo por página) -->
-  <main>
+  <main id="contenido">
 
     <!-- =====================================================
          1. PORTADA (hero): lo primero que se ve. Tiene que
@@ -107,7 +188,9 @@
            ANTES de descargarla, así la página no "salta" al cargar. -->
       <figure class="portada-foto">
         <div class="foto-marco">
-          <img src="assets/img/foto.jpg" width="756" height="1344"
+          <!-- fetchpriority="high": es la imagen más importante de arriba,
+               le pedimos al navegador que la descargue primero -->
+          <img src="assets/img/foto.jpg" width="756" height="1344" fetchpriority="high"
                alt="Flavio Castillo, profesor particular de física y estudiante de Informática">
         </div>
 
@@ -351,7 +434,7 @@
       <p id="resenas-resumen" class="resenas-resumen"></p>
 
       <!-- JavaScript agrega acá una tarjeta por cada reseña -->
-      <div id="lista-resenas">
+      <div id="lista-resenas" aria-live="polite">
         <p>Cargando reseñas...</p>
       </div>
 
@@ -473,7 +556,12 @@
        ===================================================== -->
   <footer>
     <!-- &copy; es un "código" de HTML que se ve como © -->
-    <p>&copy; 2026 Física con Flavito · Clases particulares online de física</p>
+    <p class="footer-marca">Física con <span>Flavito</span></p>
+    <p>Clases particulares online de física · Secundaria y CBC</p>
+    <p>
+      <a href="https://wa.me/5491176320746" target="_blank" rel="noopener">WhatsApp: +54 9 11 7632-0746</a>
+    </p>
+    <p>&copy; 2026 Flavio Castillo</p>
   </footer>
 
   <!-- =====================================================
@@ -497,8 +585,10 @@
     <span class="whatsapp-texto">Escribime</span>
   </a>
 
-  <script src="js/main.js"></script>
-  <script src="js/fisica.js"></script>
+  <!-- defer: el navegador descarga los scripts mientras arma la página
+       y los ejecuta recién al final, sin frenar la carga -->
+  <script src="js/main.js" defer></script>
+  <script src="js/fisica.js" defer></script>
 </body>
 
 </html>

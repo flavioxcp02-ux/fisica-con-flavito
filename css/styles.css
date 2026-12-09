@@ -17,6 +17,7 @@
    12. Interactividad (etapa 5): aparición al bajar y botón flotante
    13. Packs, medios de pago y nota para padres
    14. Toque de física (etapa 6): fondo animado de la portada
+   15. Pulido (etapa 8): accesibilidad y pie de página
    ========================================================== */
 
 
@@ -1203,4 +1204,56 @@ footer p {
 /* Con dos packs, que las tarjetas no queden demasiado anchas */
 #packs .grilla {
   max-width: 780px;
+}
+
+
+/* ----------------------------------------------------------
+   15. PULIDO (etapa 8)
+   ---------------------------------------------------------- */
+
+/* "Saltar al contenido": fuera de la pantalla hasta que recibe
+   el foco con la tecla Tab; ahí aparece arriba a la izquierda. */
+.saltar-contenido {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background-color: var(--azul);
+  color: var(--blanco);
+  font-weight: 600;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: top var(--transicion);
+}
+
+.saltar-contenido:focus {
+  top: 1rem;
+}
+
+/* Pie de página más completo */
+footer p + p {
+  margin-top: 0.35rem;
+}
+
+.footer-marca {
+  font-family: var(--fuente-titulos);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--azul);
+  margin-bottom: 0.5rem;
+}
+
+.footer-marca span {
+  color: var(--negro);
+  border-bottom: 2px solid var(--naranja);
+}
+
+footer a {
+  color: var(--color-texto-suave);
+}
+
+/* Que el botón flotante de WhatsApp no tape el final de la página */
+footer {
+  padding-bottom: 6rem;
 }

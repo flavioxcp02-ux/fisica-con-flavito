@@ -1,5 +1,7 @@
 # Física con Flavito — Web
 
+🌐 **Publicada en:** https://flavioxcp02-ux.github.io/fisica-con-flavito/
+
 Página web para promocionar clases particulares de física.
 
 ## Tecnologías
@@ -55,6 +57,6 @@ y abrir http://localhost:8000
 - [x] 4. Celular primero (responsive)
 - [x] 5. Interactividad
 - [x] 6. Toque de física (animación)
-- [ ] 7. Contacto (WhatsApp / formulario)
-- [ ] 8. Pulido (SEO, accesibilidad)
+- [x] 7. Contacto (WhatsApp; formulario por email descartado)
+- [x] 8. Pulido (SEO, accesibilidad)
 - [ ] 9. Publicación
