@@ -1,19 +1,485 @@
 /* ==========================================================
-   styles.css — Estilos de la página
-   Por ahora es solo una prueba para verificar que el
-   archivo está bien conectado. En la etapa 2 lo armamos
-   en serio.
+   styles.css — Física con Flavito
+   Etapa 2: identidad visual (colores, tipografías, botones).
+
+   Índice:
+   1. Variables (el "sistema de diseño")
+   2. Base (reglas generales)
+   3. Tipografía
+   4. Botones
+   5. Encabezado
+   6. Secciones
+   7. Tarjetas, listas y preguntas
+   8. Reseñas y formulario
+   9. Contacto y pie de página
    ========================================================== */
 
-/* "body" = toda la página */
-body {
-  font-family: system-ui, sans-serif; /* la tipografía del sistema */
-  background-color: #0f172a;          /* azul noche */
-  color: #e2e8f0;                     /* texto gris clarito */
-  padding: 2rem;                      /* espacio interno en los bordes */
+
+/* ----------------------------------------------------------
+   1. VARIABLES
+   :root es la raíz de la página: lo que definimos acá se puede
+   usar en todo el archivo con var(--nombre).
+   Ventaja: si mañana querés otro naranja, lo cambiás en UN lugar.
+   ---------------------------------------------------------- */
+:root {
+  /* Tu paleta */
+  --blanco:  #ffffff;
+  --gris:    #e5e5e5;
+  --naranja: #fca311;
+  --azul:    #14213d;
+  --negro:   #000000;
+
+  /* Roles: para qué se usa cada color.
+     color-mix() mezcla dos colores; lo usamos para sacar tonos
+     derivados de tu paleta, sin inventar colores nuevos. */
+  --color-fondo:       var(--blanco);
+  --color-fondo-suave: color-mix(in srgb, var(--gris) 35%, var(--blanco));
+  --color-borde:       var(--gris);
+  --color-titulos:     var(--azul);
+  --color-texto:       color-mix(in srgb, var(--negro) 85%, var(--blanco));
+  --color-texto-suave: color-mix(in srgb, var(--azul) 75%, var(--blanco));
+  --color-acento:      var(--naranja);
+
+  /* Tipografías (si Google Fonts no carga, se usan las siguientes de la lista) */
+  --fuente-titulos: 'Fraunces', Georgia, serif;
+  --fuente-texto:   'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Medidas reutilizables */
+  --ancho-maximo: 1100px;
+  --radio:        12px;
+  --sombra:       0 1px 2px rgb(20 33 61 / 0.04), 0 8px 24px rgb(20 33 61 / 0.06);
+  --transicion:   0.2s ease;
 }
 
-/* "h1" = el título principal */
-h1 {
-  color: orange;                     /* celeste */
+
+/* ----------------------------------------------------------
+   2. BASE
+   ---------------------------------------------------------- */
+
+/* box-sizing: border-box hace que el ancho de una caja INCLUYA
+   su relleno y su borde. Hace todo mucho más predecible. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: 1.0625rem;  /* 17px: un poco más grande que lo normal, se lee mejor */
+  line-height: 1.7;      /* espacio entre líneas: aire = elegancia */
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;  /* las imágenes nunca se salen de su contenedor */
+  display: block;
+}
+
+/* Color del texto cuando lo seleccionás con el mouse */
+::selection {
+  background-color: var(--naranja);
+  color: var(--negro);
+}
+
+/* Enlaces dentro del texto */
+a {
+  color: var(--azul);
+  text-decoration-color: var(--naranja);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Contorno visible al navegar con el teclado (Tab): clave para accesibilidad */
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+
+/* ----------------------------------------------------------
+   3. TIPOGRAFÍA
+   ---------------------------------------------------------- */
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  color: var(--color-titulos);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+}
+
+/* clamp(mínimo, ideal, máximo): el tamaño se adapta al ancho de
+   la pantalla, pero nunca baja del mínimo ni pasa del máximo. */
+h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); }
+h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+h3 { font-size: 1.3rem; }
+
+p {
+  margin: 0 0 1rem;
+}
+
+/* Línea naranja debajo de "sin complicarte."
+   Ojo: el naranja sobre blanco tiene poco contraste para TEXTO,
+   así que lo usamos como subrayado decorativo, no como color de letra. */
+.resaltado {
+  background-image: linear-gradient(var(--naranja), var(--naranja));
+  background-size: 100% 0.22em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+}
+
+/* Etiqueta chiquita arriba del título */
+.etiqueta {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--azul);
+  background-color: var(--color-fondo-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;  /* número enorme = bordes totalmente redondeados */
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Puntito naranja antes del texto de la etiqueta.
+   ::before crea un elemento "falso" que solo existe en el CSS. */
+.etiqueta::before {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background-color: var(--naranja);
+  vertical-align: 0.1em;
+}
+
+.bajada {
+  font-size: 1.2rem;
+  color: var(--color-texto-suave);
+  max-width: 38em;  /* "em" = relativo al tamaño de letra: líneas cómodas de leer */
+  margin-bottom: 2rem;
+}
+
+
+/* ----------------------------------------------------------
+   4. BOTONES
+   Un elemento puede tener varias clases: class="boton boton-principal".
+   .boton tiene lo común; las otras clases, las variantes.
+   ---------------------------------------------------------- */
+.boton {
+  display: inline-block;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.9rem 1.7rem;
+  margin: 0 0.5rem 0.75rem 0;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transicion), color var(--transicion),
+              transform var(--transicion), box-shadow var(--transicion);
+}
+
+/* :hover = cuando el mouse pasa por encima */
+.boton:hover {
+  transform: translateY(-2px);  /* sube un poquito */
+}
+
+/* Naranja con texto negro: así el contraste es muy bueno */
+.boton-principal {
+  background-color: var(--naranja);
+  color: var(--negro);
+  box-shadow: 0 6px 18px rgb(252 163 17 / 0.3);
+}
+
+.boton-principal:hover {
+  background-color: color-mix(in srgb, var(--naranja) 88%, var(--negro));
+}
+
+.boton-secundario {
+  background-color: transparent;
+  color: var(--azul);
+  border-color: var(--azul);
+}
+
+.boton-secundario:hover {
+  background-color: var(--azul);
+  color: var(--blanco);
+}
+
+
+/* ----------------------------------------------------------
+   5. ENCABEZADO
+   (La distribución definitiva y el menú del celular
+   los hacemos en las etapas 3 y 4.)
+   ---------------------------------------------------------- */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.logo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--azul);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--negro);
+  border-bottom: 3px solid var(--naranja);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: var(--color-texto-suave);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--transicion);
+}
+
+nav a:hover {
+  color: var(--azul);
+}
+
+
+/* ----------------------------------------------------------
+   6. SECCIONES
+   margin: 0 auto centra un bloque horizontalmente.
+   ---------------------------------------------------------- */
+main section {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+/* La portada tiene más aire arriba */
+#inicio {
+  padding-top: 6rem;
+}
+
+/* Línea separadora sutil entre secciones (salvo antes de la primera) */
+main section + section {
+  border-top: 1px solid var(--color-borde);
+}
+
+
+/* ----------------------------------------------------------
+   7. TARJETAS, LISTAS Y PREGUNTAS
+   ---------------------------------------------------------- */
+article {
+  background-color: var(--blanco);
+  border: 1px solid var(--color-borde);
+  border-top: 3px solid var(--naranja);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+article p:last-child,
+article ul:last-child {
+  margin-bottom: 0;
+}
+
+/* ::marker = la viñeta o el número de cada ítem de una lista */
+li::marker {
+  color: var(--naranja);
+  font-weight: 600;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+/* Preguntas frecuentes */
+details {
+  border-bottom: 1px solid var(--color-borde);
+  padding: 1.1rem 0;
+}
+
+summary {
+  font-weight: 600;
+  color: var(--azul);
+  cursor: pointer;
+}
+
+summary::marker {
+  color: var(--naranja);
+}
+
+details p {
+  margin: 0.75rem 0 0;
+  color: var(--color-texto-suave);
+}
+
+
+/* ----------------------------------------------------------
+   8. RESEÑAS Y FORMULARIO
+   ---------------------------------------------------------- */
+/* Separación entre la lista de reseñas y "Dejá tu reseña" */
+#lista-resenas {
+  margin-bottom: 3rem;
+}
+
+.resenas-resumen {
+  font-weight: 600;
+  color: var(--azul);
+}
+
+/* Las estrellas de cada reseña */
+#lista-resenas span[role="img"] {
+  color: var(--naranja);
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+}
+
+blockquote {
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--azul);
+  margin: 0.75rem 0;
+}
+
+form {
+  background-color: var(--color-fondo-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 2rem;
+  max-width: 640px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--azul);
+  margin-bottom: 0.4rem;
+}
+
+input[type="text"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  font: inherit;  /* que use la misma tipografía que el resto */
+  color: var(--color-texto);
+  background-color: var(--blanco);
+  border: 1px solid color-mix(in srgb, var(--gris) 70%, var(--azul));
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 1.25rem;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+/* :focus = cuando el campo está activo (escribiendo en él) */
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 4px rgb(252 163 17 / 0.3);
+}
+
+fieldset {
+  border: 1px solid color-mix(in srgb, var(--gris) 70%, var(--azul));
+  border-radius: 8px;
+  background-color: var(--blanco);
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+legend {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--azul);
+  padding: 0 0.4rem;
+}
+
+/* Las opciones de estrellas */
+fieldset label {
+  display: inline-block;
+  font-weight: 400;
+  color: var(--naranja);
+  letter-spacing: 0.05em;
+  margin: 0.25rem 1rem 0.25rem 0;
+  cursor: pointer;
+}
+
+/* accent-color pinta los controles nativos (radio, checkbox) */
+input[type="radio"] {
+  accent-color: var(--azul);
+}
+
+
+/* ----------------------------------------------------------
+   9. CONTACTO Y PIE DE PÁGINA
+   ---------------------------------------------------------- */
+
+/* Bloque de contacto: azul oscuro para que destaque como "cierre" */
+#contacto {
+  background-color: var(--azul);
+  color: var(--blanco);
+  text-align: center;
+  border-radius: 20px;
+  border-top: none;
+  margin-top: 2rem;
+  margin-bottom: 4rem;
+}
+
+#contacto h2 {
+  color: var(--blanco);
+}
+
+#contacto p {
+  color: color-mix(in srgb, var(--blanco) 80%, var(--azul));
+}
+
+#contacto .boton {
+  margin: 1rem 0 0.5rem;
+}
+
+#contacto .telefono {
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
+footer {
+  border-top: 1px solid var(--color-borde);
+  text-align: center;
+  padding: 2rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+footer p {
+  margin: 0;
 }

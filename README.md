@@ -9,7 +9,8 @@ Página web para promocionar clases particulares de física.
 ```
 index.html        → contenido de la página
 css/styles.css    → estilos
-js/main.js        → interactividad
+js/main.js        → interactividad (reseñas, formulario)
+data/resenas.json → reseñas publicadas
 assets/img/       → imágenes (foto, logo)
 assets/icons/     → íconos SVG
 ```
@@ -24,10 +25,31 @@ python3 -m http.server 8000
 ```
 y abrir http://localhost:8000
 
+> Ojo: si abrís `index.html` con doble clic (dirección `file://...`), las reseñas
+> no cargan. Usá siempre Live Server o la opción B.
+
+## Cómo publicar una reseña
+1. La reseña te llega por WhatsApp desde el formulario de la web.
+2. Agregala en `data/resenas.json`, respetando este formato (las reseñas van
+   separadas por comas, y la última no lleva coma al final):
+```json
+[
+  {
+    "nombre": "Sofía M.",
+    "nivel": "CBC",
+    "estrellas": 5,
+    "comentario": "El texto que te mandó el alumno.",
+    "fecha": "2026-12-09"
+  }
+]
+```
+3. Guardá. La página las ordena sola: más estrellas primero y, si empatan,
+   la más reciente primero.
+
 ## Plan de etapas
 - [x] 0. Preparación
-- [ ] 1. Contenido (HTML)
-- [ ] 2. Identidad visual
+- [x] 1. Contenido (HTML)
+- [x] 2. Identidad visual
 - [ ] 3. Maquetación
 - [ ] 4. Celular primero (responsive)
 - [ ] 5. Interactividad
