@@ -51,7 +51,7 @@ animación, SEO y publicación.
 - 💬 **Contacto directo por WhatsApp**, con mensajes ya escritos según el botón
   (clase gratis, clase suelta, pack mensual) y botón flotante.
 - ✨ **Animaciones al hacer scroll** con `IntersectionObserver`.
-- ♿ **Accesibilidad**: HTML semántico, textos alternativos, navegación con
+- 😊 **Accesibilidad**: HTML semántico, textos alternativos, navegación con
   teclado, enlace "saltar al contenido" y respeto por la preferencia de
   "reducir movimiento".
 - 🔎 **SEO**: descripción para buscadores, datos estructurados (schema.org /
